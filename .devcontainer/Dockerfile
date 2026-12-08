@@ -1,5 +1,5 @@
 # WordPress Multi-Block Plugin Development Container
-FROM mcr.microsoft.com/devcontainers/php:1-8.1-bullseye
+FROM mcr.microsoft.com/devcontainers/php:1-8.1-bullseye@sha256:bb52d95736c8a527ee739a18c8064ca92590538717c735748c7412cb73ae3eae
 
 # Install additional PHP extensions
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
@@ -23,7 +23,7 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
     && mv wp-cli.phar /usr/local/bin/wp
 
 # Install Composer
-COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:latest@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 /usr/bin/composer /usr/local/bin/composer
 
 # Install Node.js and npm (LTS version)
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
