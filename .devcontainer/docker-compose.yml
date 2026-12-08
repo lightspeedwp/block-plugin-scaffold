@@ -16,7 +16,7 @@ services:
       - db
 
   wordpress:
-    image: wordpress:latest
+    image: wordpress:latest@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5
     ports:
       - "8080:80"
     environment:
@@ -39,7 +39,7 @@ services:
       - db
 
   db:
-    image: mariadb:10.6
+    image: mariadb:10.6@sha256:75079c0fb96894284d00d035bc4bef94234814f6f6c28b79877bc69d3285d760
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: wordpress
@@ -53,7 +53,7 @@ services:
       - "3306:3306"
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
+    image: phpmyadmin/phpmyadmin@sha256:16d0f09c25a2dee07739af9dc11e72c1bf7fb776a449f6cc03ec00b33d0c6d9b
     environment:
       PMA_HOST: db
       PMA_USER: root
@@ -66,7 +66,7 @@ services:
       - db
 
   mailhog:
-    image: mailhog/mailhog
+    image: mailhog/mailhog@sha256:8d76a3d4ffa32a3661311944007a415332c4bb855657f4f6c57996405c009bea
     ports:
       - "8025:8025"
       - "1025:1025"
