@@ -130,7 +130,7 @@
 		"lint:md:docs": "wp-scripts lint-md-docs",
 		"lint:pkg": "wp-scripts lint-pkg-json",
 		"lint:pkg-json": "npm run lint:pkg",
-		"makejson": "wp i18n make-json plugin-template/languages --no-purge",
+		"makejson": "wp i18n make-json plugin-template/languages",
 		"makepot": "wp i18n make-pot plugin-template plugin-template/languages/example-plugin.pot --slug=example-plugin --domain=example-plugin --exclude=node_modules,vendor,build,tests",
 		"makepot:php": "wp i18n make-pot plugin-template plugin-template/languages/example-plugin.pot --slug=example-plugin --domain=example-plugin --exclude=node_modules,vendor,build,tests,src",
 		"packages-update": "wp-scripts packages-update",

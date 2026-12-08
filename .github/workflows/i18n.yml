@@ -218,18 +218,18 @@ jobs:
       - name: Test load_plugin_textdomain call
         run: |
           # Verify plugin loads translations correctly
-          if grep -q "load_plugin_textdomain" {{slug}}.php; then
-            echo "✅ load_plugin_textdomain() found in main plugin file"
+          if grep -rq "load_plugin_textdomain" plugin-template/ --include="*.php"; then
+            echo "✅ load_plugin_textdomain() found in plugin files"
             echo "✅ Plugin textdomain loading configured" >> $GITHUB_STEP_SUMMARY
           else
-            echo "::error::load_plugin_textdomain() not found in main plugin file"
+            echo "::error::load_plugin_textdomain() not found in plugin files"
             exit 1
           fi
 
       - name: Check for JavaScript translation setup
         run: |
           # Check for wp_set_script_translations usage
-          if grep -r "wp_set_script_translations" . --include="*.php" --exclude-dir=vendor --exclude-dir=node_modules; then
+          if grep -r "wp_set_script_translations" plugin-template/ --include="*.php"; then
             echo "✅ JavaScript translations configured"
           else
             echo "::warning::No wp_set_script_translations() calls found. JavaScript translations may not load."
