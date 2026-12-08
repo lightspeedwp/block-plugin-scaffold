@@ -47,7 +47,7 @@ describe('Example Plugin Components', () => {
 				<Slider slides={sliderSlides} infinite={false} />
 			);
 			const track = container.querySelector(
-				'.example_plugin-slider__track'
+				'[class*="slider__track"]'
 			);
 
 			expect(track.style.transform).toContain('translateX(0');
@@ -87,7 +87,7 @@ describe('Example Plugin Components', () => {
 			);
 			const dots = screen.getAllByRole('tab');
 			const track = container.querySelector(
-				'.example_plugin-slider__track'
+				'[class*="slider__track"]'
 			);
 
 			fireEvent.click(dots[1]);
@@ -106,7 +106,7 @@ describe('Example Plugin Components', () => {
 					/>
 				);
 				const track = document.querySelector(
-					'.example_plugin-slider__track'
+					'[class*="slider__track"]'
 				);
 				const sliderRoot = screen.getByRole('region', {
 					name: 'Slider',

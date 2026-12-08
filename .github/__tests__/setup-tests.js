@@ -11,6 +11,16 @@
 // Set test timeout
 jest.setTimeout(10000);
 
+// jsdom does not provide the WHATWG encoding globals that
+// @wordpress/core-data (via @wordpress/sync) expects at import time.
+const { TextEncoder, TextDecoder } = require('util');
+if (typeof global.TextEncoder === 'undefined') {
+	global.TextEncoder = TextEncoder;
+}
+if (typeof global.TextDecoder === 'undefined') {
+	global.TextDecoder = TextDecoder;
+}
+
 require('@testing-library/jest-dom');
 
 const React = require('react');
@@ -173,6 +183,9 @@ jest.mock('@wordpress/blocks', () => ({
 }));
 jest.mock('@wordpress/data', () => ({
 	useSelect: mockUseSelect,
+}));
+jest.mock('@wordpress/core-data', () => ({
+	useEntityProp: jest.fn(() => [{}, jest.fn()]),
 }));
 jest.mock('@wordpress/components', () => mockComponents);
 jest.mock('@wordpress/icons', () => mockIcons);

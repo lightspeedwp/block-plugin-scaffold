@@ -165,16 +165,17 @@ describe('generatePlugin: output with post types', () => {
 
 	it('fills plugin_slug placeholders from slug', () => {
 		// SUPPORT.md is inherited from lightspeedwp/.github (spec 003, FR-028).
-		['phpunit.xml', 'USAGE.md'].forEach((file) => {
-			const content = fs.readFileSync(path.join(outputDir, file), 'utf8');
-			expect(content).toContain(CONFIG.slug);
-		});
-
 		const usage = fs.readFileSync(path.join(outputDir, 'USAGE.md'), 'utf8');
+		expect(usage).toContain(CONFIG.slug);
 		expect(usage).toContain(`/${CONFIG.slug}/releases`);
-		expect(
-			fs.readFileSync(path.join(outputDir, 'phpunit.xml'), 'utf8')
-		).toContain(`<file>./${CONFIG.slug}.php</file>`);
+
+		// phpunit.xml carries no plugin name, but it must still be rendered.
+		const phpunit = fs.readFileSync(
+			path.join(outputDir, 'phpunit.xml'),
+			'utf8'
+		);
+		expect(phpunit).not.toMatch(/\{\{[^}]+\}\}/);
+		expect(phpunit).toContain('bootstrap="phpunit/bootstrap.php"');
 	});
 
 	it('generates a composer.json that can run the bundled PHP tooling', () => {

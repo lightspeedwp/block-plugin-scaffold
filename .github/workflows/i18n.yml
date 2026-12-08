@@ -43,10 +43,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: 'npm'
@@ -110,12 +110,12 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: 'npm'
@@ -196,7 +196,7 @@ jobs:
           git push
 
       - name: Upload POT as artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: translation-template
           path: languages/*.pot
@@ -208,7 +208,7 @@ jobs:
     needs: validate-i18n
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -218,18 +218,18 @@ jobs:
       - name: Test load_plugin_textdomain call
         run: |
           # Verify plugin loads translations correctly
-          if grep -q "load_plugin_textdomain" {{slug}}.php; then
-            echo "✅ load_plugin_textdomain() found in main plugin file"
+          if grep -rq "load_plugin_textdomain" plugin-template/ --include="*.php"; then
+            echo "✅ load_plugin_textdomain() found in plugin files"
             echo "✅ Plugin textdomain loading configured" >> $GITHUB_STEP_SUMMARY
           else
-            echo "::error::load_plugin_textdomain() not found in main plugin file"
+            echo "::error::load_plugin_textdomain() not found in plugin files"
             exit 1
           fi
 
       - name: Check for JavaScript translation setup
         run: |
           # Check for wp_set_script_translations usage
-          if grep -r "wp_set_script_translations" . --include="*.php" --exclude-dir=vendor --exclude-dir=node_modules; then
+          if grep -r "wp_set_script_translations" plugin-template/ --include="*.php"; then
             echo "✅ JavaScript translations configured"
           else
             echo "::warning::No wp_set_script_translations() calls found. JavaScript translations may not load."

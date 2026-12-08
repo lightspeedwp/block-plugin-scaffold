@@ -288,10 +288,19 @@ describe('applyDefaults', () => {
 		expect(result.license).toBe('GPL-2.0-or-later');
 	});
 
-	it('should derive cpt_slug from slug if not provided', () => {
-		const config = { slug: 'tour-operator' };
+	it('derives cpt_slug from the first post type', () => {
+		const config = {
+			slug: 'tour-operator',
+			post_types: [ { slug: 'tour', singular: 'Tour', plural: 'Tours' } ],
+		};
 		const result = applyDefaults(config);
 		expect(result.cpt_slug).toBe('tour');
+	});
+
+	it('falls back to the core post type when no post type is provided', () => {
+		const config = { slug: 'tour-operator' };
+		const result = applyDefaults(config);
+		expect(result.cpt_slug).toBe('post');
 	});
 
 	it('should preserve existing cpt_slug', () => {
@@ -300,15 +309,10 @@ describe('applyDefaults', () => {
 		expect(result.cpt_slug).toBe('custom');
 	});
 
-	it('should set default blocks array', () => {
+	it('should default to no blocks', () => {
 		const config = { slug: 'my-plugin' };
 		const result = applyDefaults(config);
-		expect(result.blocks).toEqual([
-			'card',
-			'collection',
-			'slider',
-			'featured',
-		]);
+		expect(result.blocks).toEqual([]);
 	});
 
 	it('should preserve existing blocks', () => {
@@ -528,20 +532,27 @@ describe('Integration tests', () => {
 			slug: 'tour-operator',
 			name: 'Tour Operator',
 			author: 'LightSpeed',
-			taxonomies: [
+			post_types: [
 				{
-					slug: 'destination',
-					singular: 'Destination',
-					plural: 'Destinations',
-					hierarchical: true,
-				},
-			],
-			fields: [
-				{
-					name: 'price',
-					label: 'Price',
-					type: 'number',
-					required: false,
+					slug: 'tour',
+					singular: 'Tour',
+					plural: 'Tours',
+					taxonomies: [
+						{
+							slug: 'destination',
+							singular: 'Destination',
+							plural: 'Destinations',
+							hierarchical: true,
+						},
+					],
+					fields: [
+						{
+							name: 'price',
+							label: 'Price',
+							type: 'number',
+							required: false,
+						},
+					],
 				},
 			],
 		};

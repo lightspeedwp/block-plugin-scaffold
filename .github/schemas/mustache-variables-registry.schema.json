@@ -73,6 +73,34 @@
           "type": "integer",
           "description": "Total number of occurrences of this variable across all files",
           "minimum": 1
+        },
+        "usage": {
+          "type": "array",
+          "description": "Every occurrence of the variable, with its file and line",
+          "items": {
+            "type": "object",
+            "required": ["file", "line"],
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "Relative file path from repository root"
+              },
+              "line": {
+                "type": "integer",
+                "description": "One-based line number of the occurrence",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "type": {
+          "type": "string",
+          "description": "Optional value type hint for the variable (for example string)"
+        },
+        "format": {
+          "type": "string",
+          "description": "Optional value format hint for the variable (for example slug)"
         }
       }
     }

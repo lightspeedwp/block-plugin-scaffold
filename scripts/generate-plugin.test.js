@@ -64,6 +64,9 @@ describe('generate-plugin helpers', () => {
 			slug: 'tour-operator-pro',
 			name: 'Tour Operator Pros',
 			author: 'LightSpeed',
+			post_types: [
+				{ slug: 'tour', singular: 'Tour', plural: 'Tours' },
+			],
 		};
 
 		const result = applyDefaults(config);
@@ -71,10 +74,9 @@ describe('generate-plugin helpers', () => {
 		expect(result.textdomain).toBe('tour-operator-pro');
 		expect(result.namespace).toBe('tour_operator_pro');
 		expect(result.cpt_slug).toBe('tour');
-		expect(result.name_singular).toBe('Tour Operator Pro');
-		expect(result.name_plural).toBe('Tour Operator Pros');
-		expect(result.blocks).toContain('card');
-		expect(result.templates).toContain('single');
+		expect(result.name_singular).toBe('Tour');
+		expect(result.name_plural).toBe('Tours');
+		expect(result.blocks).toEqual([]);
 		expect(result.cpt_supports).toEqual(
 			expect.arrayContaining(['title', 'editor'])
 		);
@@ -248,6 +250,9 @@ describe('generatePlugin runner', () => {
 		};
 
 		let outputDir;
+		const stderrWrite = jest
+			.spyOn(process.stderr, 'write')
+			.mockImplementation(() => true);
 
 		try {
 			outputDir = generatePlugin(config, false);
@@ -271,8 +276,9 @@ describe('generatePlugin runner', () => {
 				)
 			).toBe(false);
 
-			expect(console).toHaveLogged();
+			expect(stderrWrite).toHaveBeenCalled();
 		} finally {
+			stderrWrite.mockRestore();
 			if (outputDir && fs.existsSync(outputDir)) {
 				fs.rmSync(outputDir, { recursive: true, force: true });
 			}
