@@ -1,26 +1,20 @@
 [
-    {
-        "name": "Block Editor Script",
-        "path": "build/index.js",
-        "limit": "50 KB",
-        "gzip": true,
-        "running": false,
-        "brotli": false
-    },
-    {
-        "name": "Block Frontend Style",
-        "path": "build/style-index.css",
-        "limit": "10 KB",
-        "gzip": true,
-        "running": false,
-        "brotli": false
-    },
-    {
-        "name": "Block Editor Style",
-        "path": "build/index.css",
-        "limit": "5 KB",
-        "gzip": true,
-        "running": false,
-        "brotli": false
-    }
+	{
+		"name": "Block Editor Scripts",
+		"path": "build/blocks/*/index.js",
+		"limit": "50 KB",
+		"gzip": true
+	},
+	{
+		"name": "Block Frontend Styles",
+		"path": "build/blocks/*/style-index.css",
+		"limit": "10 KB",
+		"gzip": true
+	},
+	{
+		"name": "Block Editor Styles",
+		"path": "build/blocks/*/index.css",
+		"limit": "5 KB",
+		"gzip": true
+	}
 ]
