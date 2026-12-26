@@ -1,38 +1,54 @@
 # Git hooks for {{name}} (generated from block-plugin-scaffold)
 # Installed by `npm install` (the prepare script).
 # Skip with `git commit --no-verify`.
+#
+# HIGH PRIORITY: Linting and tests run first to catch issues early.
 
 glob_matcher: doublestar
 
 pre-commit:
   piped: true
   jobs:
+    # HIGH PRIORITY: Catch linting issues immediately
+    - name: lint-js
+      glob: 'src/**/*.{js,jsx,mjs,cjs}'
+      run: npx wp-scripts lint-js --fix {staged_files}
+      stage_fixed: true
+      fail: fast
+
+    - name: lint-css
+      glob: 'src/**/*.{css,scss}'
+      run: npx wp-scripts lint-style --fix {staged_files}
+      stage_fixed: true
+      fail: fast
+
+    - name: lint-php
+      glob: '{{slug}}.php,inc/**/*.php,tests/**/*.php'
+      run: composer run lint:fix -- {staged_files} || composer run lint -- {staged_files}
+      stage_fixed: true
+      fail: fast
+
+    - name: lint-pkg
+      glob: 'package.json'
+      run: npx wp-scripts lint-pkg-json
+      fail: fast
+
+    - name: lint-block-json
+      glob: 'src/blocks/*/block.json'
+      run: node bin/validate-json.js
+      fail: fast
+
+    # HIGH PRIORITY: Validation and tests before allowing commit
     - name: branch-name
       run: sh bin/hooks/pre-commit.sh
+      fail: fast
 
-    - name: lint
-      group:
-        piped: true
-        jobs:
-          - name: js
-            glob: 'src/**/*.{js,jsx,mjs,cjs}'
-            run: npx wp-scripts lint-js --fix {staged_files} && npx wp-scripts format {staged_files}
-            stage_fixed: true
+    - name: changelog
+      glob: '**/*.{php,js,jsx,ts,tsx,scss}'
+      run: 'grep -q "## \[Unreleased\]" CHANGELOG.md && grep -q "^- " <(sed -n "/^## \[Unreleased\]/,/^## \[/p" CHANGELOG.md | tail -n +2 | head -n -1) || (echo "pre-commit: code changed without a new CHANGELOG.md entry. Add one under [Unreleased]." >&2 && exit 1)'
+      fail: fast
 
-          - name: css
-            glob: 'src/**/*.{css,scss}'
-            run: npx wp-scripts lint-style --fix {staged_files}
-            stage_fixed: true
-
-          - name: php
-            glob: '{{slug}}.php,inc/**/*.php,tests/**/*.php'
-            run: composer run lint:fix -- {staged_files} || composer run lint -- {staged_files}
-            stage_fixed: true
-
-          - name: package-json
-            glob: 'package.json'
-            run: npx wp-scripts lint-pkg-json
-
-          - name: block-json
-            glob: 'src/blocks/*/block.json'
-            run: node bin/validate-json.js
+    - name: build
+      glob: 'src/**'
+      run: npm run build --silent
+      fail: fast

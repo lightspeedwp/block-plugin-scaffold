@@ -3,24 +3,32 @@
 # Plugin files live in plugin-template/ and contain {{placeholders}}, so they
 # are checked in a generated plugin (.github/workflows/plugin-generation.yml),
 # not here. Skip with `git commit --no-verify`.
+#
+# HIGH PRIORITY: Linting and tests run first to catch issues early.
 
 glob_matcher: doublestar
 
 pre-commit:
   piped: true
   jobs:
+    # HIGH PRIORITY: Catch linting issues immediately
     - name: lint-js
       glob: 'scripts/**/*.{js,ts}'
       run: npm run lint:js
+      fail: fast
 
     - name: lint-css
       glob: 'scripts/**/*.{css,scss}'
       run: npm run lint:css
+      fail: fast
 
     - name: lint-pkg
       glob: 'package.json'
       run: npm run lint:pkg
+      fail: fast
 
-    - name: test
+    # HIGH PRIORITY: Run tests to verify functionality
+    - name: test-scripts
       glob: 'scripts/**/*.js'
       run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}
+      fail: fast

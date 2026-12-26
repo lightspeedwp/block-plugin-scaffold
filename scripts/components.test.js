@@ -4,6 +4,8 @@
  * @package
  */
 
+import { vi } from 'vitest';
+
 const { render, screen, fireEvent, act } = require('@testing-library/react');
 const Slider = require('../plugin-template/src/components/Slider/Slider').default;
 
@@ -95,7 +97,7 @@ describe('Example Plugin Components', () => {
 		});
 
 		it('autoplay advances slides, pauses on hover, and responds to keyboard', () => {
-			jest.useFakeTimers();
+			vi.useFakeTimers();
 
 			try {
 				render(
@@ -115,19 +117,19 @@ describe('Example Plugin Components', () => {
 				expect(track.style.transform).toContain('translateX(0');
 
 				act(() => {
-					jest.advanceTimersByTime(500);
+					vi.advanceTimersByTime(500);
 				});
 				expect(track.style.transform).toContain('translateX(-100%');
 
 				fireEvent.mouseEnter(sliderRoot);
 				act(() => {
-					jest.advanceTimersByTime(2000);
+					vi.advanceTimersByTime(2000);
 				});
 				expect(track.style.transform).toContain('translateX(-100%');
 
 				fireEvent.mouseLeave(sliderRoot);
 				act(() => {
-					jest.advanceTimersByTime(500);
+					vi.advanceTimersByTime(500);
 				});
 				expect(track.style.transform).toContain('translateX(-200%');
 
@@ -137,7 +139,7 @@ describe('Example Plugin Components', () => {
 				fireEvent.keyDown(sliderRoot, { key: 'ArrowRight' });
 				expect(track.style.transform).toContain('translateX(-200%');
 			} finally {
-				jest.useRealTimers();
+				vi.useRealTimers();
 			}
 		});
 	});

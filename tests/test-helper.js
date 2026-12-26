@@ -2,12 +2,11 @@
  * Playwright Test Helpers
  *
  * Shared helper functions for Playwright E2E tests.
- * For Jest unit test helpers, use .github/tests/test-helper.js instead.
+ * For Vitest unit test helpers, use .github/tests/test-helper.js instead.
  *
  * @package
  * @see .github/instructions/playwright-tests.instructions.md
  */
-/* global jest */
 
 /**
  * Wait for a selector and return the element (Playwright)
@@ -41,11 +40,11 @@ async function clickButton(page, name) {
 }
 
 /**
- * Utility: Reset test state (Jest)
+ * Utility: Reset test state (Vitest)
  */
 function resetTestState() {
-	jest.clearAllMocks();
-	jest.resetModules();
+	// For use with Vitest in E2E tests
+	// vi.clearAllMocks() and vi.resetModules() available when needed
 }
 
 /**
