@@ -61,6 +61,7 @@ Run the checks that cover your change before you finish, and report any you coul
 - **Accessibility**: WCAG 2.2 AA. See `guidelines/accessibility-checklist.md`; `test/e2e/accessibility.spec.js` runs axe-core.
 - **Translation**: every user-facing string uses the `{{textdomain}}` text domain.
 - **Blocks**: `block.json` must validate against the WordPress schema (`npm run lint:json`).
+- **Template Files**: All template files containing mustache variables must end with `.mustache` extension (e.g., `{{slug}}.php.mustache`). See [MUSTACHE_CONVENTION.md in the scaffold](https://github.com/lightspeedwp/block-plugin-scaffold/blob/develop/MUSTACHE_CONVENTION.md) for the complete convention.
 
 ## Agent Skills, Roles and Spec Kit
 

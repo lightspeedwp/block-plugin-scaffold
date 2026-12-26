@@ -22,9 +22,7 @@ const {
 	flattenConfig,
 	isDerivedVariable,
 } = require('./utils/scan-core');
-
-// TODO: Import registry-diff utilities (create if missing in plugin scaffold)
-// const { compareRegistries, formatDiffReport, saveDiffReport } = require('./utils/registry-diff');
+const { compareRegistries, formatDiffReport, saveDiffReport } = require('./utils/registry-diff');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const REGISTRY_PATH = path.join(__dirname, 'mustache-variables-registry.json');
@@ -66,8 +64,8 @@ function updateRegistry() {
 	const sorted = sortVariablesAlphabetically(results.variables);
 	const newRegistry = { summary: results.summary, variables: sorted };
 
-	// TODO: Uncomment once registry-diff is available
-	// const diff = compareRegistries(oldRegistry, newRegistry);
+	// Compare and generate diff report
+	const diff = compareRegistries(oldRegistry, newRegistry);
 
 	// Write updated registry
 	fs.writeFileSync(
@@ -75,7 +73,15 @@ function updateRegistry() {
 		JSON.stringify(newRegistry, null, 2) + '\n'
 	);
 
-	// Output summary
+	// Output changes
+	if (diff.summary.totalChanges > 0) {
+		console.log('\n' + formatDiffReport(diff));
+
+		// Save dated report
+		const reportPath = saveDiffReport(diff);
+		console.log(`\n✅ Change report saved to: ${reportPath}\n`);
+	}
+
 	console.log(`✅ Updated mustache registry: ${REGISTRY_PATH}`);
 	console.log(`📊 Summary:`);
 	console.log(`   Total files scanned: ${results.summary.totalFiles}`);

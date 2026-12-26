@@ -83,3 +83,18 @@ find plugin-template -type f ! -name "*.mustache" ! -path "*node_modules*" \
 ```
 
 If this returns any files outside of `.mustacheignore` paths, they need the `.mustache` extension added.
+
+## Troubleshooting
+
+**Generated plugin has broken syntax in CI files:**
+- Check that the file's path is listed in `.mustacheignore`
+- Verify the path is relative to `plugin-template/`
+- Ensure there are no typos in the path
+
+**Files are being rendered but shouldn't be:**
+- Add the path to `.mustacheignore` before regenerating
+- Files that use `${{ }}` (GitHub Actions), `{{ }}` (Gemini, Spec Kit), or other template syntax must be in `.mustacheignore`
+
+**Files aren't being rendered but should be:**
+- Ensure the file has the `.mustache` extension
+- Check that it's NOT in `.mustacheignore`

@@ -1,11 +1,30 @@
 {
   "summary": {
-    "totalFiles": 979,
-    "filesWithVariables": 431,
-    "uniqueVariables": 161,
-    "totalOccurrences": 4438
+    "totalFiles": 989,
+    "filesWithVariables": 437,
+    "uniqueVariables": 165,
+    "totalOccurrences": 4043
   },
   "variables": {
+    "action_name": {
+      "name": "action_name",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-core.test.js"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 51
+        },
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 56
+        }
+      ],
+      "type": "string"
+    },
     "agent_slug": {
       "name": "agent_slug",
       "category": "other",
@@ -3428,6 +3447,7 @@
       "name": "name",
       "category": "other",
       "files": [
+        ".claude/agents/README.md",
         ".github/agents/generate-plugin.agent.md",
         ".github/custom-instructions.md",
         ".github/instructions/generate-plugin.instructions.md",
@@ -3463,6 +3483,7 @@
         "plugin-template/.agents/roles/reviewer-agent.md",
         "plugin-template/.agents/roles/testing-agent.md",
         "plugin-template/.claude/README.md",
+        "plugin-template/.claude/agents/README.md",
         "plugin-template/.claude/agents/branches-agent.md",
         "plugin-template/.claude/agents/changelog-agent.md",
         "plugin-template/.claude/agents/document-reviewer-agent.md",
@@ -3473,6 +3494,7 @@
         "plugin-template/.claude/agents/release-agent.md",
         "plugin-template/.claude/agents/reviewer-agent.md",
         "plugin-template/.claude/agents/testing-agent.md",
+        "plugin-template/.claude/hooks/README.md",
         "plugin-template/.coderabbit.yml",
         "plugin-template/.gemini/GEMINI.md",
         "plugin-template/.gemini/agents/branches-agent.md",
@@ -3543,8 +3565,12 @@
         "scripts/toolchain/__tests__/check-generation.test.js",
         "scripts/utils/__tests__/scan.test.js"
       ],
-      "count": 364,
+      "count": 385,
       "usage": [
+        {
+          "file": ".claude/agents/README.md",
+          "line": 54
+        },
         {
           "file": ".github/agents/generate-plugin.agent.md",
           "line": 149
@@ -3858,6 +3884,26 @@
           "line": 65
         },
         {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 1
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 17
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 23
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 84
+        },
+        {
           "file": "plugin-template/.claude/agents/branches-agent.md",
           "line": 3
         },
@@ -3896,6 +3942,10 @@
         {
           "file": "plugin-template/.claude/agents/testing-agent.md",
           "line": 3
+        },
+        {
+          "file": "plugin-template/.claude/hooks/README.md",
+          "line": 1
         },
         {
           "file": "plugin-template/.coderabbit.yml",
@@ -4060,6 +4110,22 @@
         {
           "file": "plugin-template/guidelines/README.md",
           "line": 1
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 27
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 65
         },
         {
           "file": "plugin-template/guidelines/accessibility-checklist.md",
@@ -4362,6 +4428,26 @@
           "line": 65
         },
         {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 1
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 17
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 23
+        },
+        {
+          "file": "plugin-template/.claude/agents/README.md",
+          "line": 84
+        },
+        {
           "file": "plugin-template/.claude/agents/branches-agent.md",
           "line": 3
         },
@@ -4400,6 +4486,10 @@
         {
           "file": "plugin-template/.claude/agents/testing-agent.md",
           "line": 3
+        },
+        {
+          "file": "plugin-template/.claude/hooks/README.md",
+          "line": 1
         },
         {
           "file": "plugin-template/.coderabbit.yml",
@@ -4564,6 +4654,22 @@
         {
           "file": "plugin-template/guidelines/README.md",
           "line": 1
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 3
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 27
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 65
         },
         {
           "file": "plugin-template/guidelines/accessibility-checklist.md",
@@ -5357,6 +5463,7 @@
         "plugin-template/CONTRIBUTING.md",
         "plugin-template/DEVELOPMENT.md",
         "plugin-template/TESTING.md",
+        "plugin-template/guidelines/README.md",
         "plugin-template/guidelines/css-architecture.md",
         "plugin-template/guidelines/testing-strategy.md",
         "plugin-template/icons/README.md",
@@ -5414,6 +5521,7 @@
         "plugin-template/src/scss/template.scss",
         "plugin-template/src/utils/query.js",
         "plugin-template/styles/blocks/button-primary.json",
+        "plugin-template/tests/php/TestCase.php",
         "plugin-template/uninstall.php",
         "scripts/__tests__/generate-plugin.test.js",
         "scripts/__tests__/test-placeholders.test.js",
@@ -5428,7 +5536,7 @@
         "scripts/utils/update-version.js",
         "scripts/validate-post-types.js"
       ],
-      "count": 814,
+      "count": 820,
       "usage": [
         {
           "file": ".github/agents/generate-plugin.agent.md",
@@ -6239,6 +6347,10 @@
           "line": 408
         },
         {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 38
+        },
+        {
           "file": "plugin-template/guidelines/css-architecture.md",
           "line": 26
         },
@@ -7043,6 +7155,14 @@
           "line": 6
         },
         {
+          "file": "plugin-template/tests/php/TestCase.php",
+          "line": 5
+        },
+        {
+          "file": "plugin-template/tests/php/TestCase.php",
+          "line": 8
+        },
+        {
           "file": "plugin-template/uninstall.php",
           "line": 10
         },
@@ -7100,7 +7220,7 @@
         },
         {
           "file": "scripts/generate-plugin.js",
-          "line": 710
+          "line": 715
         },
         {
           "file": "scripts/generate-plugin.test.js",
@@ -7187,6 +7307,10 @@
           "line": 408
         },
         {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 38
+        },
+        {
           "file": "plugin-template/guidelines/css-architecture.md",
           "line": 26
         },
@@ -7989,6 +8113,14 @@
         {
           "file": "plugin-template/styles/blocks/button-primary.json",
           "line": 6
+        },
+        {
+          "file": "plugin-template/tests/php/TestCase.php",
+          "line": 5
+        },
+        {
+          "file": "plugin-template/tests/php/TestCase.php",
+          "line": 8
         },
         {
           "file": "plugin-template/uninstall.php",
@@ -9095,6 +9227,44 @@
       ],
       "type": "string"
     },
+    "plugin_description": {
+      "name": "plugin_description",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-core.test.js"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 41
+        },
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 46
+        }
+      ],
+      "type": "string"
+    },
+    "plugin_name": {
+      "name": "plugin_name",
+      "category": "other",
+      "files": [
+        "scripts/__tests__/scan-core.test.js"
+      ],
+      "count": 2,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 40
+        },
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 45
+        }
+      ],
+      "type": "string"
+    },
     "plugin_repo_url": {
       "name": "plugin_repo_url",
       "category": "urls",
@@ -9214,6 +9384,22 @@
       ],
       "type": "string",
       "format": "url"
+    },
+    "plugin_version": {
+      "name": "plugin_version",
+      "category": "versioning",
+      "files": [
+        "scripts/__tests__/scan-core.test.js"
+      ],
+      "count": 1,
+      "usage": [
+        {
+          "file": "scripts/__tests__/scan-core.test.js",
+          "line": 42
+        }
+      ],
+      "type": "string",
+      "format": "semver"
     },
     "plugin-name": {
       "name": "plugin-name",
@@ -9891,6 +10077,7 @@
         "plugin-template/blueprint.json",
         "plugin-template/composer.json",
         "plugin-template/docs/INTERACTIVITY-AND-DATAVIEWS.md",
+        "plugin-template/guidelines/README.md",
         "plugin-template/guidelines/css-architecture.md",
         "plugin-template/guidelines/prompt-creation-guidelines.md",
         "plugin-template/guidelines/report-creation-guidelines.md",
@@ -9938,14 +10125,12 @@
         "scripts/dry-run/__tests__/dry-run-test.js",
         "scripts/dry-run/dry-run-e2e.js",
         "scripts/dry-run/dry-run-php.js",
-        "scripts/fixtures/mustache-variables-registry.example.json",
         "scripts/generate-plugin.js",
         "scripts/generate-plugin.test.js",
-        "scripts/mustache-variables-registry.json",
         "scripts/utils/placeholders.js",
         "scripts/utils/update-version.js"
       ],
-      "count": 1519,
+      "count": 1090,
       "usage": [
         {
           "file": ".devcontainer/docker-compose.yml",
@@ -11576,6 +11761,10 @@
           "line": 18
         },
         {
+          "file": "plugin-template/AGENTS.md",
+          "line": 64
+        },
+        {
           "file": "plugin-template/CONTRIBUTING.md",
           "line": 208
         },
@@ -11686,6 +11875,10 @@
         {
           "file": "plugin-template/docs/INTERACTIVITY-AND-DATAVIEWS.md",
           "line": 90
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 38
         },
         {
           "file": "plugin-template/guidelines/css-architecture.md",
@@ -12172,734 +12365,6 @@
           "line": 2
         },
         {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 45
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 62
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 381
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 382
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 383
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 384
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 385
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 386
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 387
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 388
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 389
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 390
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 391
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 392
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 393
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 394
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 395
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 480
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 700
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 715
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 846
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 847
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 848
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 849
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 850
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 851
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 852
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 857
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 858
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 859
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 860
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 861
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 862
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 863
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 864
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 865
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 866
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 867
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 868
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 869
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 879
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 880
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 881
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 882
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 883
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 884
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 885
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 903
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 904
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 905
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 906
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 907
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 908
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 909
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 910
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 911
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 912
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 913
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 927
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 928
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 947
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1022
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1023
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1024
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1025
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1026
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1027
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1028
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1037
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1038
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1039
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1040
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1041
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1042
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1043
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1044
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1045
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1046
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1047
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1048
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1049
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1050
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1051
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1052
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1053
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1054
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1055
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1056
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1057
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1058
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1059
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1070
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1084
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1085
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1086
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1087
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1088
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1089
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1090
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1091
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1098
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1099
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1227
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1312
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1333
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1450
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1451
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1452
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1453
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1454
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1455
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1456
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1467
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1468
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1469
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1470
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1471
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1472
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1473
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1474
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1475
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1476
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1477
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1478
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1479
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1480
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1483
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1484
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1485
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1486
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1487
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1501
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1502
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1503
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1504
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1505
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1506
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1507
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1508
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1510
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1511
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1512
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1513
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1514
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1770
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1873
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1874
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1875
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1876
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1877
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1878
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1879
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1885
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1886
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1887
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1888
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1889
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1890
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1891
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1892
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1893
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1894
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1895
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1896
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1928
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1929
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1930
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1931
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1932
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1933
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1934
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1935
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1936
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1937
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1952
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 1954
-        },
-        {
-          "file": "scripts/fixtures/mustache-variables-registry.example.json",
-          "line": 2108
-        },
-        {
-          "file": "scripts/generate-plugin.js",
-          "line": 1294
-        },
-        {
-          "file": "scripts/generate-plugin.js",
-          "line": 1295
-        },
-        {
-          "file": "scripts/generate-plugin.js",
-          "line": 1296
-        },
-        {
-          "file": "scripts/generate-plugin.js",
-          "line": 1297
-        },
-        {
-          "file": "scripts/generate-plugin.js",
-          "line": 1298
-        },
-        {
           "file": "scripts/generate-plugin.js",
           "line": 1299
         },
@@ -12910,6 +12375,26 @@
         {
           "file": "scripts/generate-plugin.js",
           "line": 1301
+        },
+        {
+          "file": "scripts/generate-plugin.js",
+          "line": 1302
+        },
+        {
+          "file": "scripts/generate-plugin.js",
+          "line": 1303
+        },
+        {
+          "file": "scripts/generate-plugin.js",
+          "line": 1304
+        },
+        {
+          "file": "scripts/generate-plugin.js",
+          "line": 1305
+        },
+        {
+          "file": "scripts/generate-plugin.js",
+          "line": 1306
         },
         {
           "file": "scripts/generate-plugin.test.js",
@@ -12926,1030 +12411,6 @@
         {
           "file": "scripts/generate-plugin.test.js",
           "line": 134
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 83
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 152
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 211
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 248
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1096
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1097
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1098
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1099
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1317
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1321
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1325
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1329
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1333
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1337
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1847
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 1900
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2229
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2282
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2342
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2375
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2690
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2691
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2692
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2693
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2694
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2695
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2696
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2698
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 2725
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3219
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3223
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3227
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3231
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3235
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3239
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3243
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3247
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3251
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3255
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3259
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3263
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3267
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3271
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3279
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3387
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3938
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3939
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3940
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3941
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3942
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3943
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3944
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 3989
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5065
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5069
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5073
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5077
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5081
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5085
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5089
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5093
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5097
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5101
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5105
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5109
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5113
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5537
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5541
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5545
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5549
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5553
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5557
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5561
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5565
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5569
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5573
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 5577
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 6852
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 6889
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 6943
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 6976
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7126
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7127
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7128
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7129
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7130
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7131
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7132
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 7136
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8915
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8919
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8923
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8927
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8931
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8935
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8939
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8943
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8947
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8951
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8955
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8959
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8963
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8967
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8971
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8975
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8979
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8983
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8987
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8991
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8995
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 8999
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9003
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9007
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9011
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9015
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9019
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9023
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9047
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9051
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9055
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9059
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9063
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9067
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9071
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9075
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9079
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9083
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9087
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9091
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9095
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9099
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9103
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9107
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9111
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9115
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9119
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9123
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9127
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9131
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9135
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9139
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9143
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9147
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9151
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9155
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9159
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9163
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9167
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9171
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9175
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9179
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9183
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9187
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9191
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9195
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9199
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9203
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9207
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9211
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9215
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9219
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9223
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9227
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9231
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9235
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9239
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9243
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9247
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9251
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9255
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9259
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9263
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9267
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9271
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9275
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9279
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9283
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9287
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9291
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9295
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9299
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9303
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9307
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9311
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9315
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9319
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9323
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9327
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9331
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9335
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9339
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9343
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9347
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9351
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9355
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9359
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9363
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9367
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9371
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9375
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9379
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9383
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9387
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 9391
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14095
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14096
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14097
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14098
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14099
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14100
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14101
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14130
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14692
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14696
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14700
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14704
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14708
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14712
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14716
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14720
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14724
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14728
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14732
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14736
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14740
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14744
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14748
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14752
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14756
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14760
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14764
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14768
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14772
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14776
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14780
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14784
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14788
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14792
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14796
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14800
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14804
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14808
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14812
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14816
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14820
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14824
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14828
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14832
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14836
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 14840
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 15420
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 15870
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 15872
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 15992
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 16008
-        },
-        {
-          "file": "scripts/mustache-variables-registry.json",
-          "line": 16012
         },
         {
           "file": "scripts/utils/placeholders.js",
@@ -13970,6 +12431,10 @@
         {
           "file": "plugin-template/AGENTS.md",
           "line": 18
+        },
+        {
+          "file": "plugin-template/AGENTS.md",
+          "line": 64
         },
         {
           "file": "plugin-template/CONTRIBUTING.md",
@@ -14082,6 +12547,10 @@
         {
           "file": "plugin-template/docs/INTERACTIVITY-AND-DATAVIEWS.md",
           "line": 90
+        },
+        {
+          "file": "plugin-template/guidelines/README.md",
+          "line": 38
         },
         {
           "file": "plugin-template/guidelines/css-architecture.md",
@@ -16186,7 +14655,7 @@
         },
         {
           "file": "scripts/generate-plugin.js",
-          "line": 1911
+          "line": 1916
         },
         {
           "file": "scripts/utils/placeholders.js",

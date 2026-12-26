@@ -235,4 +235,14 @@ Detected: ${env.label}
 	process.exit(result.status ?? 0);
 }
 
-main();
+if (require.main === module) {
+	main();
+}
+
+module.exports = {
+	isCommandAvailable,
+	isStudioRegistered,
+	detectEnvironment,
+	buildCommand,
+	main,
+};

@@ -32,3 +32,8 @@ pre-commit:
       glob: 'scripts/**/*.js'
       run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}
       fail: fast
+
+    - name: validate-mustache-convention
+      glob: 'plugin-template/**/*'
+      run: bash scripts/validate-mustache-convention.sh
+      fail: fast

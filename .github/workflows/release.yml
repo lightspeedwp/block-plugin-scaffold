@@ -198,10 +198,70 @@ jobs:
 
           echo -e "$CHANGELOG"
 
+  validate-e2e:
+    name: Validate E2E Tests
+    runs-on: ubuntu-latest
+    needs: version-bump
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.version-bump.outputs.new_version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          composer install
+
+      - name: Run E2E tests (all browsers)
+        run: |
+          echo "🎭 Running E2E tests with all browsers (Chromium, Firefox, WebKit)..."
+          npm run env:start &
+          ENV_PID=$!
+
+          # Wait for wp-env to start
+          sleep 10
+          curl -f http://localhost:8888 || echo "wp-env starting..."
+          sleep 5
+
+          # Run full browser test suite
+          npm run test:e2e || E2E_RESULT=$?
+
+          # Cleanup
+          npm run env:stop || true
+          kill $ENV_PID 2>/dev/null || true
+
+          if [ -n "$E2E_RESULT" ]; then
+            echo "❌ E2E tests failed"
+            exit $E2E_RESULT
+          fi
+          echo "✓ E2E tests passed (all browsers)"
+
+      - name: Upload E2E test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-results-release
+          path: test-results/
+          retention-days: 90
+
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-latest
-    needs: [version-bump, generate-changelog]
+    needs: [version-bump, generate-changelog, validate-e2e]
     if: ${{ inputs.create_release }}
 
     steps:
