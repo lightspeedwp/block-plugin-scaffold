@@ -1,14 +1,19 @@
 /**
- * Jest setup file for block theme scaffold.
+ * Vitest setup file for block plugin scaffold.
  *
  * @package
  */
-// eslint-env jest
+// eslint-env vitest
 
-const fs = require( 'fs' );
-const path = require( 'path' );
+import { vi, afterEach, afterAll } from 'vitest';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import TestLogger from './test-logger.js';
 
-// Ensure local storage directory for @wordpress/jest-preset-default
+const __dirname = path.dirname( fileURLToPath( import.meta.url ) );
+
+// Ensure local storage directory for tests
 const localStorageDir = path.join(
 	__dirname,
 	'..',
@@ -22,20 +27,19 @@ fs.writeFileSync( localStorageFile, '', { flag: 'a' } );
 process.env.LOCAL_STORAGE_FILE = localStorageFile;
 
 // Import test logger
-const TestLogger = require( './test-logger' );
-const logger = new TestLogger( 'jest' );
+const logger = new TestLogger( 'vitest' );
 
 // Log test session start
-logger.info( 'Jest test session started' );
+logger.info( 'Vitest test session started' );
 
 // Mock WordPress dependencies
-jest.mock( '@wordpress/i18n', () => ( {
-	__: jest.fn( ( text ) => text ),
-	_x: jest.fn( ( text ) => text ),
-	_n: jest.fn( ( single, plural, number ) =>
+vi.mock( '@wordpress/i18n', () => ( {
+	__: vi.fn( ( text ) => text ),
+	_x: vi.fn( ( text ) => text ),
+	_n: vi.fn( ( single, plural, number ) =>
 		number === 1 ? single : plural
 	),
-	sprintf: jest.fn( ( format, ...args ) => {
+	sprintf: vi.fn( ( format, ...args ) => {
 		return format.replace( /%[sdifF%]/g, () => args.shift() );
 	} ),
 } ) );
@@ -43,25 +47,25 @@ jest.mock( '@wordpress/i18n', () => ( {
 // Mock console methods to reduce noise in tests
 global.console = {
 	...console,
-	warn: jest.fn(),
-	error: jest.fn(),
-	log: jest.fn(),
+	warn: vi.fn(),
+	error: vi.fn(),
+	log: vi.fn(),
 };
 
 // Set up global test environment
 global.wp = {
 	i18n: {
-		__: jest.fn( ( text ) => text ),
-		_x: jest.fn( ( text ) => text ),
-		_n: jest.fn( ( single, plural, number ) =>
+		__: vi.fn( ( text ) => text ),
+		_x: vi.fn( ( text ) => text ),
+		_n: vi.fn( ( single, plural, number ) =>
 			number === 1 ? single : plural
 		),
-		sprintf: jest.fn(),
+		sprintf: vi.fn(),
 	},
 };
 
 // Mock fetch for API calls
-global.fetch = jest.fn( () =>
+global.fetch = vi.fn( () =>
 	Promise.resolve( {
 		ok: true,
 		json: () => Promise.resolve( {} ),
@@ -70,12 +74,12 @@ global.fetch = jest.fn( () =>
 
 // Reset mocks after each test
 afterEach( () => {
-	jest.clearAllMocks();
+	vi.clearAllMocks();
 } );
 
 // Log test completion
 afterAll( () => {
-	logger.info( 'Jest test session completed' );
+	logger.info( 'Vitest test session completed' );
 } );
 
 // Export logger for use in tests

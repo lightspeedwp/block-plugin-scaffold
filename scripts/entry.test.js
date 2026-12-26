@@ -4,9 +4,11 @@
  * @package
  */
 
+import { vi } from 'vitest';
+
 describe('Entry point', () => {
 	beforeEach(() => {
-		jest.resetModules();
+		vi.resetModules();
 		vi.clearAllMocks();
 	});
 

@@ -1,167 +1,136 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://lightspeedwp.com/schemas/plugin-config.json",
+    "$id": "https://raw.githubusercontent.com/lightspeedwp/block-plugin-scaffold/main/.github/schemas/plugin-config.schema.json",
     "title": "WordPress Multi-Block Plugin Configuration",
-    "description": "Pre-filled configuration for plugin generation wizard. Fill in values and pass to generate-plugin with --config flag.",
+    "description": "Pre-filled configuration for plugin generation wizard. Extends base-config.schema.json with plugin-specific fields. Fill in values and pass to generate-plugin with --config flag.",
     "type": "object",
     "required": [
         "slug",
         "name",
         "author"
     ],
-    "properties": {
-        "_comment": {
-            "type": "string",
-            "description": "Optional comment field for documentation purposes",
-            "default": "Fill in the values below and save as plugin-config.json, then run: node scripts/generate-plugin.js --config plugin-config.json"
+    "allOf": [
+        {
+            "$ref": "./base-config.schema.json"
         },
-        "slug": {
-            "type": "string",
-            "x-stage": 1,
-            "description": "URL-safe plugin identifier (lowercase, hyphens only, no underscores)",
-            "pattern": "^[a-z][a-z0-9-]{1,48}[a-z0-9]$",
-            "minLength": 2,
-            "maxLength": 50,
-            "examples": [
-                "tour-operator",
-                "event-manager-pro",
-                "portfolio-showcase"
-            ]
-        },
-        "name": {
-            "type": "string",
-            "description": "Human-readable plugin name",
-            "minLength": 1,
-            "maxLength": 100,
-            "examples": [
-                "Tour Operator",
-                "Event Manager Pro",
-                "Portfolio Showcase"
-            ]
-        },
-        "description": {
-            "type": "string",
-            "description": "Short description of what the plugin does",
-            "minLength": 1,
-            "maxLength": 500
-        },
-        "author": {
-            "type": "string",
-            "x-stage": 1,
-            "minLength": 2,
-            "maxLength": 100,
-            "default": "Your Name or Company",
-            "examples": [
-                "LightSpeed",
-                "Acme Corporation",
-                "Jane Developer"
-            ]
-        },
-        "author_uri": {
-            "type": "string",
-            "description": "Author website URL (must include protocol)",
-            "format": "uri",
-            "pattern": "^https?://",
-            "default": "https://example.com",
-            "examples": [
-                "https://developer.lsdev.biz",
-                "https://yourcompany.com"
-            ]
-        },
-        "repository_url": {
-            "type": "string",
-            "description": "Repository URL for the plugin, used for package.json homepage, repository and bugs (must include protocol). Defaults to https://github.com/lightspeedwp/<slug>.",
-            "format": "uri",
-            "pattern": "^https?://",
-            "examples": [
-                "https://github.com/lightspeedwp/ls-test"
-            ]
-        },
-        "version": {
-            "type": "string",
-            "description": "Starting version number (semantic versioning)",
-            "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.-]+)?$",
-            "default": "1.0.0",
-            "examples": [
-                "1.0.0",
-                "2.1.0",
-                "1.0.0-beta.1"
-            ]
-        },
-        "textdomain": {
-            "type": "string",
-            "description": "Text domain for internationalization (usually matches slug)",
-            "pattern": "^[a-z][a-z0-9-]{1,48}[a-z0-9]$",
-            "examples": [
-                "tour-operator",
-                "event-manager"
-            ]
-        },
-        "namespace": {
-            "type": "string",
-            "description": "PHP namespace (usually slug with underscores instead of hyphens)",
-            "pattern": "^[a-z][a-z0-9_]{1,48}[a-z0-9]$",
-            "examples": [
-                "tour_operator",
-                "event_manager"
-            ]
-        },
-        "requires_wp": {
-            "type": "string",
-            "description": "Minimum required WordPress version",
-            "pattern": "^\\d+\\.\\d+$",
-            "default": "6.5",
-            "examples": [
-                "6.5",
-                "6.7"
-            ]
-        },
-        "requires_php": {
-            "type": "string",
-            "description": "Minimum required PHP version",
-            "pattern": "^\\d+\\.\\d+$",
-            "default": "8.0",
-            "examples": [
-                "8.0",
-                "8.1",
-                "8.2"
-            ]
-        },
-        "license": {
-            "type": "string",
-            "description": "Plugin license identifier (SPDX format)",
-            "default": "GPL-2.0-or-later",
-            "enum": [
-                "GPL-2.0-or-later",
-                "GPL-3.0-or-later",
-                "MIT",
-                "Apache-2.0"
-            ],
-            "examples": [
-                "GPL-2.0-or-later",
-                "GPL-3.0-or-later"
-            ]
-        },
-        "license_uri": {
-            "type": "string",
-            "format": "uri",
-            "description": "License URL for the plugin header and readme.txt. Defaults to the URL for the selected license."
-        },
-        "tested_up_to": {
-            "type": "string",
-            "description": "WordPress version the plugin has been tested up to (readme.txt \"Tested up to\"). Defaults to requires_wp.",
-            "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
-            "examples": [
-                "6.8"
-            ]
-        },
-        "contributors": {
-            "type": "string",
-            "description": "Comma-separated WordPress.org usernames for readme.txt. Defaults to the author name, lowercased with non-alphanumeric characters removed.",
-            "examples": [
-                "lightspeedwp"
-            ]
-        },
+        {
+            "properties": {
+                "_comment": {
+                    "type": "string",
+                    "description": "Optional comment field for documentation purposes",
+                    "default": "Fill in the values below and save as plugin-config.json, then run: node scripts/generate-plugin.js --config plugin-config.json"
+                },
+                "slug": {
+                    "x-stage": 1,
+                    "examples": [
+                        "tour-operator",
+                        "event-manager-pro",
+                        "portfolio-showcase"
+                    ]
+                },
+                "name": {
+                    "x-stage": 1,
+                    "examples": [
+                        "Tour Operator",
+                        "Event Manager Pro",
+                        "Portfolio Showcase"
+                    ]
+                },
+                "author": {
+                    "x-stage": 1,
+                    "default": "Your Name or Company",
+                    "examples": [
+                        "LightSpeed",
+                        "Acme Corporation",
+                        "Jane Developer"
+                    ]
+                },
+                "author_uri": {
+                    "default": "https://example.com",
+                    "examples": [
+                        "https://developer.lsdev.biz",
+                        "https://yourcompany.com"
+                    ]
+                },
+                "repository_url": {
+                    "type": "string",
+                    "description": "Repository URL for the plugin, used for package.json homepage, repository and bugs (must include protocol). Defaults to https://github.com/lightspeedwp/<slug>.",
+                    "format": "uri",
+                    "pattern": "^https?://",
+                    "examples": [
+                        "https://github.com/lightspeedwp/ls-test"
+                    ]
+                },
+                "version": {
+                    "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.-]+)?$",
+                    "default": "1.0.0",
+                    "examples": [
+                        "1.0.0",
+                        "2.1.0",
+                        "1.0.0-beta.1"
+                    ]
+                },
+                "textdomain": {
+                    "type": "string",
+                    "description": "Text domain for internationalization (usually matches slug)",
+                    "pattern": "^[a-z][a-z0-9-]{1,48}[a-z0-9]$",
+                    "examples": [
+                        "tour-operator",
+                        "event-manager"
+                    ]
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "PHP namespace (usually slug with underscores instead of hyphens)",
+                    "pattern": "^[a-z][a-z0-9_]{1,48}[a-z0-9]$",
+                    "examples": [
+                        "tour_operator",
+                        "event_manager"
+                    ]
+                },
+                "min_wp_version": {
+                    "default": "6.5",
+                    "examples": [
+                        "6.5",
+                        "6.7"
+                    ]
+                },
+                "min_php_version": {
+                    "default": "8.0",
+                    "examples": [
+                        "8.0",
+                        "8.1",
+                        "8.2"
+                    ]
+                },
+                "license": {
+                    "default": "GPL-2.0-or-later",
+                    "enum": [
+                        "GPL-2.0-or-later",
+                        "GPL-3.0-or-later",
+                        "MIT",
+                        "Apache-2.0"
+                    ],
+                    "examples": [
+                        "GPL-2.0-or-later",
+                        "GPL-3.0-or-later"
+                    ]
+                },
+                "tested_wp_version": {
+                    "type": "string",
+                    "description": "WordPress version the plugin has been tested up to (readme.txt \"Tested up to\"). Defaults to min_wp_version.",
+                    "pattern": "^\\d+(\\.\\d+)?(\\.\\d+)?$",
+                    "examples": [
+                        "6.8"
+                    ]
+                },
+                "contributors": {
+                    "type": "string",
+                    "description": "Comma-separated WordPress.org usernames for readme.txt. Defaults to the author name, lowercased with non-alphanumeric characters removed.",
+                    "examples": [
+                        "lightspeedwp"
+                    ]
+                },
 
         "content_model": {
             "type": "string",

@@ -1,58 +1,80 @@
 ---
-title: "{{name}} - Development Guide"
-version: "{{version}}"
-last_updated: "2024-10-18"
-author: "{{author}}"
-description: "Comprehensive development guide for {{name}}"
-type: "documentation"
+title: {{name}} Development
+description: Setup and contribution guide for {{name}} plugin development
+type: Guide
+last_updated: 2026-12-26
 ---
 
-# Development Guide
+# {{name}} Development
 
-This document provides comprehensive information for developers working on {{name}}.
+Quick start guide for {{name}} block plugin development. See [docs/](docs/) for comprehensive guides.
 
 ## Prerequisites
 
-- **Node.js** 24.18+ and npm 11.16+ (see `.nvmrc`)
-- **PHP** 8.0+ with Composer
-- **WordPress** 6.5+
-- **Docker**, or nothing extra if you use the wp-env Playground runtime (below)
+- [Node.js](https://nodejs.org/) 26.13.0 or later (see `.nvmrc`)
+- [npm](https://www.npmjs.com/) 10 or later
+- [Composer](https://getcomposer.org/) (for PHP dependencies)
+- [Docker](https://www.docker.com/) (for wp-env, or use `--runtime=playground`)
 
-## Environment Setup
+## Installation & Setup
 
-### 1. Clone and Install
+1. **Install dependencies:**
 
-```bash
-git clone {{repository_url}}.git
-cd {{slug}}
-npm install
-composer install
-```
+   ```bash
+   npm install && composer install
+   ```
 
-`npm install` also installs the pre-commit hook (Husky). Before each commit it checks, in order:
+   > **Note on scripts:** npm 11+ only runs install scripts with `allowScripts` approval. This plugin's dependencies use prebuilt binaries, so no approval needed.
 
-1. **Branch name**: no direct commits to `main`, `develop` or `release/*`, and the branch needs a type prefix such as `feat/`, `fix/`, `chore/`, `test/` or `docs/` (the list in `branch-types.yml` in `lightspeedwp/.github`).
-2. **Changelog**: any `.php`, `.js`, `.jsx`, `.ts`, `.tsx` or `.scss` change needs a `CHANGELOG.md` entry in the same commit.
-3. **Build**: `npm run build` runs when `src/` files are staged.
-4. **lint-staged**: lints and formats the staged files, and validates staged `block.json` files against the block schema.
+2. **Start the WordPress environment:**
 
-Use `git commit --no-verify` to skip the hook, for example for a repository's first commit on `main`.
+   ```bash
+   npm run env:start
+   # Visit: http://localhost:8888
+   # Credentials: admin / password
+   ```
 
-### 2. WordPress Environment
+   Or without Docker:
 
-We use `@wordpress/env`, which installs Secure Custom Fields alongside the plugin:
+   ```bash
+   npm run env:start -- --runtime=playground
+   ```
 
-```bash
-# Start WordPress (Docker)
-npm run env:start
+3. **Start development mode:**
 
-# Or without Docker, using WordPress Playground
-npm run env:start -- --runtime=playground
-```
+   ```bash
+   npm run start
+   ```
 
-The site runs at <http://localhost:8888> (admin: `admin` / `password`).
+## Development Scripts
 
-### 3. Commands
+**Build:**
+
+- `npm run start` - Watch mode with hot reload
+- `npm run build` - Production build
+
+**Quality:**
+
+- `npm run lint` - Run all linters (JavaScript, CSS, JSON, `block.json`, Markdown, PHP)
+- `npm run format` - Format code with Prettier
+- `npm run test` - Run all tests
+
+**Testing:**
+
+- `npm run test:unit` - Vitest unit tests (JavaScript, 80% coverage)
+- `npm run test:e2e` - Playwright end-to-end tests (requires `npm run env:start`)
+- `composer run test` - PHPUnit tests (PHP)
+- `composer run phpstan` - PHPStan static analysis (PHP, level 6)
+
+**Environment:**
+
+- `npm run env:start` - Start local WordPress with wp-env
+- `npm run env:stop` - Stop the local environment
+- `npm run env:destroy` - Clean up the environment completely
+
+## Development Commands
+
+**Additional scripts:**
 
 | Command | What it does |
 | --- | --- |
