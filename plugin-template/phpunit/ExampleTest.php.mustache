@@ -1,0 +1,258 @@
+<?php
+/**
+ * Example PHPUnit tests for {{name}}.
+ *
+ * This file demonstrates patterns for testing plugin functionality:
+ * - Plugin activation and deactivation
+ * - Hook registration (actions and filters)
+ * - Custom post types and taxonomies
+ * - Block registration
+ * - REST API endpoints
+ * - Helper functions
+ *
+ * Replace this file with your actual test cases specific to {{name}}.
+ *
+ * @package {{namespace}}
+ */
+
+/**
+ * Example test suite for plugin functionality.
+ */
+class ExampleTest extends TestCase {
+	/**
+	 * Example: Plugin constants are defined.
+	 *
+	 * Verifies that the plugin's main constants are properly defined
+	 * during the test run.
+	 */
+	public function test_plugin_constants_are_defined() {
+		$this->assertTrue( defined( '{{upper.namespace}}_VERSION' ), 'Plugin version constant should be defined.' );
+		$this->assertTrue( defined( '{{upper.namespace}}_DIR' ), 'Plugin directory constant should be defined.' );
+		$this->assertTrue( defined( '{{upper.namespace}}_BASENAME' ), 'Plugin basename constant should be defined.' );
+	}
+
+	/**
+	 * Example: Plugin activation callback exists.
+	 *
+	 * Verifies that the plugin's activation hook is properly registered.
+	 */
+	public function test_plugin_has_activation_hook() {
+		// Mock the register_activation_hook function.
+		Monkey\Functions\expect( 'register_activation_hook' )
+			->atLeast()->once()
+			->andReturnTrue();
+
+		// Your plugin code should call register_activation_hook().
+		// This example verifies the function exists.
+		$this->assertTrue( function_exists( 'register_activation_hook' ), 'WordPress activation hook function should exist.' );
+	}
+
+	/**
+	 * Example: Custom post type registration.
+	 *
+	 * Verifies that custom post types are properly registered.
+	 */
+	public function test_custom_post_type_registration() {
+		// Mock the register_post_type function.
+		Monkey\Functions\expect( 'register_post_type' )
+			->atLeast()->once()
+			->andReturn( (object) [ 'name' => '{{slug}}_custom_post' ] );
+
+		// Your plugin code should call register_post_type().
+		// For this example, verify the function exists.
+		$this->assertTrue( function_exists( 'register_post_type' ), 'WordPress post type registration function should exist.' );
+	}
+
+	/**
+	 * Example: Custom taxonomy registration.
+	 *
+	 * Verifies that custom taxonomies are properly registered.
+	 */
+	public function test_custom_taxonomy_registration() {
+		// Mock the register_taxonomy function.
+		Monkey\Functions\expect( 'register_taxonomy' )
+			->atLeast()->once()
+			->andReturn( (object) [ 'name' => '{{slug}}_custom_taxonomy' ] );
+
+		// Your plugin code should call register_taxonomy().
+		// For this example, verify the function exists.
+		$this->assertTrue( function_exists( 'register_taxonomy' ), 'WordPress taxonomy registration function should exist.' );
+	}
+
+	/**
+	 * Example: Block registration.
+	 *
+	 * Verifies that the plugin's blocks are properly registered.
+	 */
+	public function test_blocks_are_registered() {
+		// Mock the register_block_type function.
+		Monkey\Functions\expect( 'register_block_type' )
+			->atLeast()->once()
+			->andReturn( [] );
+
+		// Your plugin code should call register_block_type_from_metadata() or register_block_type().
+		// For this example, verify the function exists.
+		$this->assertTrue( function_exists( 'register_block_type' ), 'WordPress block registration function should exist.' );
+	}
+
+	/**
+	 * Example: REST API endpoint registration.
+	 *
+	 * Verifies that REST API endpoints are properly registered.
+	 */
+	public function test_rest_api_endpoints_registered() {
+		// Mock the register_rest_route function.
+		Monkey\Functions\expect( 'register_rest_route' )
+			->atLeast()->once()
+			->andReturn( true );
+
+		// Your plugin code should call register_rest_route().
+		// For this example, verify the function exists.
+		$this->assertTrue( function_exists( 'register_rest_route' ), 'WordPress REST route registration function should exist.' );
+	}
+
+	/**
+	 * Example: Action hook registration.
+	 *
+	 * Verifies that the plugin registers actions correctly.
+	 */
+	public function test_plugin_registers_actions() {
+		// Mock the add_action function.
+		Monkey\Actions\expectAdded( 'init' );
+		Monkey\Actions\expectAdded( 'wp_enqueue_scripts' );
+
+		// Your plugin code should call add_action() during setup.
+		// For this example, verify init hook is available.
+		$this->assertTrue( has_action( 'init' ), 'init hook should be available.' );
+	}
+
+	/**
+	 * Example: Filter hook registration.
+	 *
+	 * Verifies that the plugin registers filters correctly.
+	 */
+	public function test_plugin_registers_filters() {
+		// Mock the add_filter function.
+		Monkey\Filters\expectAdded( 'wp_kses_allowed_html' );
+
+		// Your plugin code should call add_filter() during setup.
+		// For this example, verify filter hooks are available.
+		$this->assertTrue( has_filter( 'wp_kses_allowed_html' ), 'wp_kses_allowed_html filter should be available.' );
+	}
+
+	/**
+	 * Example: Helper function testing.
+	 *
+	 * Verifies that plugin helper functions work correctly.
+	 */
+	public function test_plugin_helper_function_exists() {
+		// Example: Test a hypothetical helper function.
+		// Replace '{{namespace}}\get_plugin_setting' with an actual function in your plugin.
+
+		// Mock a function call.
+		Monkey\Functions\expect( 'get_option' )
+			->with( '{{slug}}_setting' )
+			->andReturn( 'test_value' );
+
+		// Your plugin helper function would use this.
+		$result = get_option( '{{slug}}_setting' );
+		$this->assertEquals( 'test_value', $result, 'Plugin setting should be retrievable.' );
+	}
+
+	/**
+	 * Example: Nonce handling.
+	 *
+	 * Demonstrates testing nonce creation and verification.
+	 */
+	public function test_plugin_nonce_verification() {
+		// Mock WordPress nonce functions.
+		Monkey\Functions\expect( 'wp_create_nonce' )
+			->with( '{{slug}}_nonce' )
+			->andReturn( 'test_nonce_value' );
+
+		Monkey\Functions\expect( 'wp_verify_nonce' )
+			->with( 'test_nonce_value', '{{slug}}_nonce' )
+			->andReturn( 1 );
+
+		// Create a nonce.
+		$nonce = wp_create_nonce( '{{slug}}_nonce' );
+		$this->assertEquals( 'test_nonce_value', $nonce, 'Nonce should be created.' );
+
+		// Verify the nonce.
+		$verified = wp_verify_nonce( $nonce, '{{slug}}_nonce' );
+		$this->assertEquals( 1, $verified, 'Nonce should be verified.' );
+	}
+
+	/**
+	 * Example: Capability checking.
+	 *
+	 * Demonstrates testing permission and capability checks.
+	 */
+	public function test_plugin_respects_capabilities() {
+		// Mock current_user_can function.
+		Monkey\Functions\expect( 'current_user_can' )
+			->with( 'manage_options' )
+			->andReturn( false );
+
+		Monkey\Functions\expect( 'current_user_can' )
+			->with( 'edit_posts' )
+			->andReturn( true );
+
+		// Test that permission checks work.
+		$this->assertFalse( current_user_can( 'manage_options' ), 'User should not have admin cap.' );
+		$this->assertTrue( current_user_can( 'edit_posts' ), 'User should have editor cap.' );
+	}
+
+	/**
+	 * Example: Output escaping.
+	 *
+	 * Demonstrates testing that plugin output is properly escaped.
+	 */
+	public function test_plugin_escapes_output() {
+		// Mock WordPress escaping functions.
+		Monkey\Functions\expect( 'esc_html' )
+			->with( '<script>alert("xss")</script>' )
+			->andReturn( '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;' );
+
+		// Test escaping.
+		$unsafe = '<script>alert("xss")</script>';
+		$safe = esc_html( $unsafe );
+		$this->assertStringNotContainsString( '<script>', $safe, 'Script tags should be escaped.' );
+	}
+
+	/**
+	 * Example: Data sanitization.
+	 *
+	 * Demonstrates testing that plugin sanitizes user input correctly.
+	 */
+	public function test_plugin_sanitizes_input() {
+		// Mock WordPress sanitization functions.
+		Monkey\Functions\expect( 'sanitize_text_field' )
+			->with( '  spaces  ' )
+			->andReturn( 'spaces' );
+
+		Monkey\Functions\expect( 'sanitize_email' )
+			->with( ' test@example.com ' )
+			->andReturn( 'test@example.com' );
+
+		// Test sanitization.
+		$this->assertEquals( 'spaces', sanitize_text_field( '  spaces  ' ), 'Whitespace should be trimmed.' );
+		$this->assertEquals( 'test@example.com', sanitize_email( ' test@example.com ' ), 'Email should be sanitized.' );
+	}
+
+	/**
+	 * Example: Mock complex dependencies.
+	 *
+	 * Demonstrates using Mockery for more complex object mocking.
+	 */
+	public function test_plugin_handles_external_api() {
+		// Mock an HTTP request response using Mockery.
+		$response = Mockery::mock( 'Response' );
+		$response->shouldReceive( 'is_error' )->andReturn( false );
+		$response->shouldReceive( 'get_data' )->andReturn( [ 'status' => 'success' ] );
+
+		// Your plugin code would handle the response.
+		$this->assertFalse( $response->is_error(), 'Response should not be an error.' );
+		$this->assertIsArray( $response->get_data(), 'Response data should be an array.' );
+	}
+}

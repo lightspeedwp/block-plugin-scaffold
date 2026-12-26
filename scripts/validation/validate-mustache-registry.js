@@ -11,11 +11,20 @@ const {
 	scanDirectory,
 	extractVariables,
 	variableName,
-	SCAN_DIRS,
-} = require('../utils/scan');
+} = require('../utils/scan-core');
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'scripts', 'mustache-variables-registry.json');
+
+// Plugin-specific scan directories (should match those in scan-mustache-variables.js)
+const PLUGIN_SCAN_DIRS = [
+	'.',
+	'plugin-template',
+	'includes',
+	'src',
+	'.github',
+	'docs',
+];
 
 /**
  * Load the registry file and return the registered variable names.
@@ -38,7 +47,7 @@ function loadRegistry() {
 function gatherTemplateFiles() {
 	const files = [];
 
-	SCAN_DIRS.forEach((scanDir) => {
+	PLUGIN_SCAN_DIRS.forEach((scanDir) => {
 		const fullPath = path.join(ROOT_DIR, scanDir);
 		if (!fs.existsSync(fullPath)) {
 			return;
@@ -211,7 +220,7 @@ function main() {
 		}
 	}
 
-	console.log(`✔ Scanned ${files.length} template file(s) across ${SCAN_DIRS.length} directories.`);
+	console.log(`✔ Scanned ${files.length} template file(s) across ${PLUGIN_SCAN_DIRS.length} directories.`);
 	console.log(`✔ Registry contains ${registryKeys.size} variable(s).`);
 
 	if (issues.length) {

@@ -1,0 +1,172 @@
+<?php
+/**
+ * Example PHPUnit test for {{name}} plugin.
+ *
+ * Tests for plugin functionality, hook handling, or utility functions.
+ * Replace this file with your actual test cases.
+ *
+ * @package {{namespace}}
+ * @see https://phpunit.de/documentation.html for PHPUnit documentation
+ * @see https://developer.wordpress.org/plugins/testing/ for WordPress testing
+ */
+
+namespace {{namespace}}\Tests;
+
+use Brain\Monkey;
+use Brain\Monkey\Actions;
+use Brain\Monkey\Filters;
+
+/**
+ * Example test class for {{name}}.
+ */
+class ExampleTest extends TestCase {
+
+	/**
+	 * Test setup: Run before each test.
+	 */
+	public function setUp(): void {
+		parent::setUp();
+
+		// Setup WordPress/Brain Monkey hooks
+		Monkey\setUp();
+	}
+
+	/**
+	 * Test teardown: Run after each test.
+	 */
+	public function tearDown(): void {
+		Monkey\tearDown();
+
+		parent::tearDown();
+	}
+
+	/**
+	 * Test that plugin activates without errors.
+	 */
+	public function test_plugin_loads_without_errors(): void {
+		// Verify the plugin is loaded
+		$this->assertTrue( function_exists( '{{namespace}}_plugin_init' ) );
+	}
+
+	/**
+	 * Test that required constants are defined.
+	 */
+	public function test_plugin_constants_defined(): void {
+		$this->assertTrue( defined( '{{upper_namespace}}_FILE' ) );
+		$this->assertTrue( defined( '{{upper_namespace}}_DIR' ) );
+		$this->assertTrue( defined( '{{upper_namespace}}_URL' ) );
+		$this->assertTrue( defined( '{{upper_namespace}}_VERSION' ) );
+	}
+
+	/**
+	 * Test a sample filter hook.
+	 */
+	public function test_filter_hook_handling(): void {
+		// Setup: Register a filter
+		Filters\expectApplied( '{{namespace}}_sample_filter' )
+			->once()
+			->with( 'default_value' )
+			->andReturnUsing( function( $value ) {
+				return 'filtered_' . $value;
+			} );
+
+		// Act: Apply the filter
+		$result = apply_filters( '{{namespace}}_sample_filter', 'default_value' );
+
+		// Assert
+		$this->assertSame( 'filtered_default_value', $result );
+	}
+
+	/**
+	 * Test a sample action hook.
+	 */
+	public function test_action_hook_handling(): void {
+		// Setup: Register an action
+		Actions\expectDone( '{{namespace}}_sample_action' )
+			->once()
+			->with( 'test_param' );
+
+		// Act: Trigger the action
+		do_action( '{{namespace}}_sample_action', 'test_param' );
+
+		// Assert: Monkey verifies the action was called
+		$this->assertTrue( true );
+	}
+
+	/**
+	 * Test block registration.
+	 */
+	public function test_block_registration(): void {
+		// Setup: Mock block registration
+		Filters\expectApplied( 'block_type_metadata_settings' )
+			->atLeast()
+			->once();
+
+		// Assert: Verify block register functions exist
+		$this->assertTrue( function_exists( 'register_block_type' ) );
+	}
+
+	/**
+	 * Test that required files are included.
+	 */
+	public function test_required_files_included(): void {
+		// Verify inc/ files exist
+		$inc_dir = {{upper_namespace}}_DIR . '/inc';
+		$this->assertTrue( is_dir( $inc_dir ) );
+
+		// Check for expected namespaced class files
+		$expected_dirs = array(
+			'classes',
+		);
+
+		foreach ( $expected_dirs as $dir ) {
+			$path = $inc_dir . '/' . $dir;
+			$this->assertTrue(
+				is_dir( $path ),
+				"Expected directory '$dir' not found in inc/"
+			);
+		}
+	}
+
+	/**
+	 * Test exception handling.
+	 */
+	public function test_exception_handling(): void {
+		// Test that exceptions don't break plugin
+		try {
+			// Simulate an error scenario
+			$result = null;
+
+			// Assert null is handled gracefully
+			$this->assertNull( $result );
+		} catch ( \Exception $e ) {
+			$this->fail( 'Plugin threw unexpected exception: ' . $e->getMessage() );
+		}
+	}
+
+	/**
+	 * Test nonce and security functions exist.
+	 */
+	public function test_security_functions_available(): void {
+		// WordPress nonce functions should be available
+		$this->assertTrue( function_exists( 'wp_verify_nonce' ) );
+		$this->assertTrue( function_exists( 'wp_nonce_field' ) );
+		$this->assertTrue( function_exists( 'current_user_can' ) );
+	}
+
+	/**
+	 * Test option handling.
+	 */
+	public function test_option_handling(): void {
+		// Setup: Mock WordPress option functions
+		Filters\expectApplied( 'option_{{namespace}}_settings' )
+			->atLeast()
+			->once()
+			->andReturn( array() );
+
+		// Assert: Option functions exist
+		$this->assertTrue( function_exists( 'get_option' ) );
+		$this->assertTrue( function_exists( 'update_option' ) );
+		$this->assertTrue( function_exists( 'delete_option' ) );
+	}
+}

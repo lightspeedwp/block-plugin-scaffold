@@ -353,6 +353,11 @@ function validateConfig(config) {
 
 	const schema = loadSchema();
 
+	// Ensure base schema is loaded before compiling
+	const baseSchemaContent = fs.readFileSync(baseSchemaPath, 'utf8');
+	const baseSchema = JSON.parse(baseSchemaContent);
+	ajvInstance.addSchema(baseSchema);
+
 	// Suppress Ajv warnings about unknown formats in test mode
 	const originalWarn = console.warn;
 	if (process.env.NODE_ENV === 'test') {

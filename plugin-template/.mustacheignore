@@ -1,19 +1,23 @@
-# Mustache rendering exclusions for block plugin scaffold
+# Mustache rendering exclusions for generated plugin
 #
 # Paths listed here are copied without mustache variable replacement.
-# These are typically CI/agent/workflow files that contain their own template syntax.
+# This allows files with their own template syntax (GitHub Actions, Spec Kit, Gemini)
+# to coexist with mustache templates in the same plugin.
+#
+# IMPORTANT: Files with mustache variables that ARE processed must end with .mustache extension.
+# See MUSTACHE_CONVENTION.md (in the scaffold root) for the complete convention and best practices.
 #
 # Format: One path per line, relative to plugin-template/
 # Directories can include trailing slash or not; both match.
 # Lines starting with # are comments.
 
-# GitHub Actions workflows use ${{ }}  syntax
+# GitHub Actions workflows use ${{ }} syntax, not mustache
 .github/workflows
 
-# Gemini agent commands use {{ }} for arguments
+# Gemini agent commands use {{ }} for Gemini-specific placeholders, not mustache
 .gemini/commands
 
-# Spec Kit workflows use {{ }} for Spec Kit placeholders
+# Spec Kit workflows use {{ }} for Spec Kit substitutions, not mustache
 .specify/workflows
 
 # Vendored WordPress agent skills are unmodified upstream copies

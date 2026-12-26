@@ -1,14 +1,24 @@
-# .mustacheignore
-# List of files or directories (relative to repo root) to ignore during mustache variable scan
+# Mustache rendering exclusions
+#
+# Paths listed here are copied without mustache variable replacement.
+# This allows files with their own template syntax (like GitHub Actions, Spec Kit, etc.)
+# to coexist with mustache templates in the same repository.
+#
+# IMPORTANT: Files with mustache variables that ARE processed must end with .mustache extension.
+# See MUSTACHE_CONVENTION.md for the complete convention and best practices.
+#
+# Format: One path per line, relative to repo root
+# Directories can include trailing slash or not; both match.
+# Lines starting with # are comments.
 
-# CI/CD workflows
+# GitHub Actions workflows use ${{ }} syntax, not mustache
 .github/workflows/
 
-# Gemini CLI commands (vendor code)
+# Gemini agent commands use {{ }} for Gemini-specific placeholders, not mustache
 .gemini/commands/
 
-# Spec Kit workflows (vendor code)
+# Spec Kit workflows use {{ }} for Spec Kit substitutions, not mustache
 .specify/workflows/
 
-# Synced agent skills (vendor code)
+# Vendored WordPress agent skills are unmodified upstream copies
 .agents/skills/

@@ -15,7 +15,7 @@
 	"textdomain": "example-block-plugin",
 	"contributors": "yourname",
 	"content_model": "custom",
-	"blocks": ["example-block"],
+	"blocks": ["collection"],
 	"post_types": [
 		{
 			"slug": "example",
