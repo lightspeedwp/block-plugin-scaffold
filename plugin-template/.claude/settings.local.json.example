@@ -1,0 +1,11 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-settings.json",
+	"comment": "Copy this file to .claude/settings.local.json and edit to override settings for this machine only",
+	"comment": "This file is ignored by Git and will not be committed",
+	"extraKnownMarketplaces": {
+		"comment": "Example: Add your own plugin marketplace"
+	},
+	"enabledPlugins": {
+		"comment": "Example: Enable or disable plugins for this machine only"
+	}
+}

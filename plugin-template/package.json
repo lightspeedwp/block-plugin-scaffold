@@ -1,0 +1,82 @@
+{
+	"name": "{{slug}}",
+	"version": "{{version}}",
+	"description": "{{description}}",
+	"author": "{{author}}",
+	"license": "{{license}}",
+	"keywords": [
+		"wordpress",
+		"gutenberg",
+		"block",
+		"{{slug}}"
+	],
+	"homepage": "{{plugin_uri}}",
+	"repository": {
+		"type": "git",
+		"url": "{{plugin_repo_url}}"
+	},
+	"bugs": {
+		"url": "{{plugin_repo_url}}/issues"
+	},
+	"engines": {
+		"node": ">=24.18.0",
+		"npm": ">=11.16.0"
+	},
+	"main": "build/index.js",
+	"devDependencies": {
+		"@babel/core": "^7.28.0",
+		"@lhci/cli": "^0.15.1",
+		"@playwright/test": "^1.64.1",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/react": "^16.3.1",
+		"@testing-library/jest-dom": "^6.9.1",
+		"@vitest/coverage-v8": "^5.0.5",
+		"@vitest/ui": "^5.0.5",
+		"@wordpress/babel-plugin-makepot": "^6.57.0",
+		"@wordpress/babel-preset-default": "^8.55.0",
+		"@wordpress/e2e-test-utils-playwright": "^3.0.0",
+		"@wordpress/env": "^11.17.0",
+		"@wordpress/scripts": "^36.1.0",
+		"ajv": "^8.20.0",
+		"ajv-formats": "^3.0.1",
+		"axe-core": "^4.14.0",
+		"glob": "^13.0.6",
+		"lefthook": "^2.2.2",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"size-limit": "^14.2.0",
+		"@vitejs/plugin-react-swc": "^3.6.0",
+		"vite": "^8.3.4",
+		"vitest": "^5.0.5"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"format": "wp-scripts format",
+		"i18n": "npm run makepot && npm run makejson",
+		"lighthouse": "lhci autorun",
+		"lint": "npm run lint:js && npm run lint:css && npm run lint:pkg && npm run lint:json",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"lint:json": "node bin/validate-json.js",
+		"lint:pkg": "wp-scripts lint-pkg-json",
+		"makejson": "wp i18n make-json languages --no-purge",
+		"makepot": "wp i18n make-pot . languages/{{slug}}.pot --slug={{slug}} --domain={{textdomain}} --exclude=node_modules,vendor,build,tests",
+		"packages-update": "wp-scripts packages-update",
+		"prepare": "node bin/hooks/install.cjs",
+		"size-limit": "size-limit",
+		"start": "wp-scripts start",
+		"test": "npm run test:unit",
+		"test:e2e": "wp-scripts test-playwright",
+		"test:unit": "wp-scripts test-unit-js"
+	},
+	"allowScripts": {
+		"@parcel/watcher": false,
+		"core-js": false,
+		"core-js-pure": false,
+		"fs-ext-extra-prebuilt": false,
+		"fsevents": false,
+		"lefthook": false
+	}
+}
