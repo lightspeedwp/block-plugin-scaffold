@@ -11,7 +11,7 @@ The organisation rules win where they overlap. In particular, this repository ne
 
 ## What This Repository Is
 
-{{name}} is a WordPress block plugin generated from [lightspeedwp/block-plugin-scaffold](https://github.com/lightspeedwp/block-plugin-scaffold). It requires WordPress {{requires_wp}} and PHP {{requires_php}} or later, and develops on Node.js 24.
+{{name}} is a WordPress block plugin generated from [lightspeedwp/block-plugin-scaffold](https://github.com/lightspeedwp/block-plugin-scaffold). It requires WordPress {{min_wp_version}} and PHP {{min_php_version}} or later, and develops on Node.js 24.
 
 | Path | Contents |
 | --- | --- |

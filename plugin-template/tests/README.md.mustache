@@ -1,0 +1,129 @@
+# {{plugin_name}} Tests
+
+This directory contains all test suites for {{plugin_name}}.
+
+## Test Structure
+
+```
+tests/
+├── e2e/              # End-to-end tests (Playwright)
+├── js/               # JavaScript unit tests (Vitest)
+├── php/              # PHP unit tests (PHPUnit)
+├── __mocks__/        # Mock utilities
+├── fixtures/         # Test data and fixtures
+├── bootstrap.php     # PHPUnit bootstrap
+└── test-helper.js    # Shared test utilities
+```
+
+## Running Tests
+
+### JavaScript Unit Tests (Vitest)
+
+```bash
+npm run test:unit        # Run all tests
+npm run test:unit --watch    # Watch mode
+npm run test:unit --coverage # With coverage
+```
+
+### End-to-End Tests (Playwright)
+
+```bash
+npm run env:start            # Terminal 1: Start wp-env
+npm run test:e2e             # Terminal 2: Run tests
+npm run test:e2e --headed    # With browser visible
+npm run test:e2e --debug     # Debug mode
+```
+
+### PHP Unit Tests (PHPUnit)
+
+```bash
+composer run test            # Run PHPUnit
+composer run phpstan         # Static analysis
+```
+
+## Test Coverage
+
+- **JavaScript**: 70% minimum
+- **PHP**: 70% minimum
+- **E2E**: Critical block and feature paths
+
+## Writing Tests
+
+### JavaScript Unit Test
+
+```javascript
+// tests/js/blocks/my-block.test.js
+import { render, screen } from '@testing-library/react';
+import MyBlock from '../../src/blocks/my-block';
+
+describe( 'MyBlock', () => {
+	it( 'renders with correct attributes', () => {
+		const attributes = { title: 'Test Title' };
+		render( <MyBlock attributes={attributes} /> );
+		expect( screen.getByText( 'Test Title' ) ).toBeInTheDocument();
+	} );
+} );
+```
+
+### PHP Unit Test
+
+```php
+// tests/php/test-blocks.php
+class Test_Blocks extends WP_UnitTestCase {
+	public function test_my_block_registers() {
+		$this->assertTrue(
+			is_array(
+				WP_Block_Type_Registry::get_instance()
+					->get_registered( '{{plugin_slug}}/my-block' )
+			)
+		);
+	}
+}
+```
+
+### Playwright E2E Test
+
+```javascript
+// tests/e2e/block-editor.spec.js
+import { test, expect } from '@playwright/test';
+
+test.describe( 'Block Editor', () => {
+	test( 'can insert plugin block', async ( { page } ) => {
+		await page.goto( '/wp-admin/post-new.php?post_type=page' );
+		await page.click( 'button[aria-label="Add block"]' );
+		await page.fill( 'input[placeholder="Search"]', 'My Block' );
+		await page.click( 'text=My Block' );
+		await expect( page.locator( '[data-type="{{plugin_slug}}/my-block"]' ) ).toBeVisible();
+	} );
+} );
+```
+
+## Fixtures
+
+Place test data in `fixtures/`:
+
+```
+fixtures/
+├── generation/              # Generation test data
+│   ├── default.json
+│   └── README.md
+├── plugin-config.test.json
+├── plugin-config.example.json
+└── [other fixtures]
+```
+
+## Mocks
+
+Shared mocks in `__mocks__/`:
+
+- `fileMock.js` - File imports
+- `styleMock.js` - CSS/SCSS imports
+- `verify-mocks.js` - Verify setup
+
+## Resources
+
+- [Vitest Docs](https://vitest.dev/)
+- [Playwright Docs](https://playwright.dev/)
+- [PHPUnit Docs](https://phpunit.de/)
+- [WordPress Testing](https://developer.wordpress.org/plugins/testing/)
+- [WordPress E2E Test Utils](https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright)

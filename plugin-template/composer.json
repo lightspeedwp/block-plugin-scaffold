@@ -1,0 +1,43 @@
+{
+	"name": "lightspeed/{{slug}}",
+	"description": "{{description}}",
+	"type": "wordpress-plugin",
+	"version": "1.0.0",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "LightSpeed",
+			"homepage": "https://lightspeedwp.agency"
+		}
+	],
+	"support": {
+		"issues": "{{repo_url}}/issues",
+		"source": "{{repo_url}}"
+	},
+	"require": {
+		"php": ">=8.0"
+	},
+	"require-dev": {
+		"brain/monkey": "^2.6",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpstan/extension-installer": "^1.4",
+		"phpstan/phpstan": "^2.2",
+		"phpunit/phpunit": "^11.5",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"wp-coding-standards/wpcs": "^3.0",
+		"yoast/phpunit-polyfills": "^4.0"
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"phpstan": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		}
+	}
+}

@@ -9,8 +9,8 @@
   "version": "1.0.0",
   "textdomain": "tour-operator",
   "namespace": "tour_operator",
-  "requires_wp": "6.5",
-  "requires_php": "8.0",
+  "min_wp_version": "6.5",
+  "min_php_version": "8.0",
   "license": "GPL-2.0-or-later",
   "cpt_slug": "tour",
   "cpt_supports": [

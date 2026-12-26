@@ -3,6 +3,55 @@ const path = require('path');
 
 let cachedSchema = null;
 
+function loadBaseSchema() {
+	const basePath = path.resolve(
+		__dirname,
+		'../../../.github/schemas/base-config.schema.json'
+	);
+
+	if (!fs.existsSync(basePath)) {
+		throw new Error(`Base schema file not found: ${basePath}`);
+	}
+
+	const content = fs.readFileSync(basePath, 'utf8');
+	return JSON.parse(content);
+}
+
+function mergeSchemas(baseSchema, scaffoldSchema) {
+	const baseProps = baseSchema.properties || {};
+	const scaffoldProps = {};
+
+	if (Array.isArray(scaffoldSchema.allOf)) {
+		for (const item of scaffoldSchema.allOf) {
+			if (item.properties) {
+				Object.assign(scaffoldProps, item.properties);
+			}
+		}
+	} else {
+		Object.assign(scaffoldProps, scaffoldSchema.properties || {});
+	}
+
+	const mergedRequired = new Set(baseSchema.required || []);
+	const scaffoldRequired = scaffoldSchema.required || [];
+	if (Array.isArray(scaffoldSchema.allOf)) {
+		for (const item of scaffoldSchema.allOf) {
+			if (Array.isArray(item.required)) {
+				item.required.forEach(f => mergedRequired.add(f));
+			}
+		}
+	}
+	scaffoldRequired.forEach(f => mergedRequired.add(f));
+
+	return {
+		...scaffoldSchema,
+		properties: {
+			...baseProps,
+			...scaffoldProps,
+		},
+		required: Array.from(mergedRequired),
+	};
+}
+
 function loadCanonicalSchema(forceReload = false) {
 	if (cachedSchema && !forceReload) {
 		return cachedSchema;
@@ -18,7 +67,16 @@ function loadCanonicalSchema(forceReload = false) {
 	}
 
 	const content = fs.readFileSync(schemaPath, 'utf8');
-	cachedSchema = JSON.parse(content);
+	const pluginSchema = JSON.parse(content);
+
+	const baseSchema = loadBaseSchema();
+	cachedSchema = mergeSchemas(baseSchema, pluginSchema);
+
+	// Set $id on base schema to match what the $ref points to
+	if (baseSchema && baseSchema.$id) {
+		cachedSchema.baseSchema = baseSchema;
+	}
+
 	return cachedSchema;
 }
 

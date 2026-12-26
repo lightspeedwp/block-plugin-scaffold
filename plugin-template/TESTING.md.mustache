@@ -1,0 +1,381 @@
+# Testing {{name}}
+
+Comprehensive testing setup for the {{name}} plugin.
+
+## Unit Tests (Vitest)
+
+Unit tests verify individual functions, utilities, React components, and hooks in isolation.
+
+### Configuration
+
+- **Framework**: [Vitest](https://vitest.dev/)
+- **Environment**: jsdom (DOM simulation for Node.js)
+- **Build Tool**: Vite with React SWC plugin
+- **Coverage Provider**: v8
+- **Test Directory**: `test/unit/**/*.test.{js,jsx}`
+- **Config File**: `vitest.config.mjs`
+- **Setup File**: `test/unit/setup.js`
+
+### Recommended npm Packages
+
+```json
+{
+  "devDependencies": {
+    "vitest": "^5.0.5",
+    "@vitest/ui": "^5.0.5",
+    "@vitest/coverage-v8": "^5.0.5",
+    "@vitejs/plugin-react-swc": "^3.6.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.1.4",
+    "jsdom": "^23.0.0"
+  }
+}
+```
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| **vitest** | ^5.0.5 | Main testing framework |
+| **@vitest/ui** | ^5.0.5 | Interactive test UI dashboard |
+| **@vitest/coverage-v8** | ^5.0.5 | Code coverage reporting with v8 engine |
+| **@vitejs/plugin-react-swc** | ^3.6.0 | Fast JSX/TSX transpilation (SWC) |
+| **@testing-library/react** | ^16.3.0 | React component testing utilities |
+| **@testing-library/dom** | ^10.4.0 | DOM testing queries and utilities |
+| **@testing-library/jest-dom** | ^6.1.4 | Additional DOM matchers (toBeInTheDocument, etc.) |
+| **jsdom** | ^23.0.0 | DOM implementation for Node.js |
+
+### Quick Commands
+
+```bash
+# Run all unit tests once
+npm run test:unit
+
+# Watch mode (re-run on file changes)
+npm run test:unit:watch
+
+# Generate coverage report
+npm run test:unit:coverage
+
+# Interactive UI
+vitest --ui
+
+# Run with debugging
+node --inspect-brk ./node_modules/vitest/vitest.mjs run
+```
+
+### Writing Tests
+
+Example test structure for {{name}}:
+
+```javascript
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+
+describe( 'MyComponent', () => {
+  beforeEach( () => {
+    // Setup before each test
+    vi.clearAllMocks();
+  } );
+
+  afterEach( () => {
+    // Cleanup after each test
+  } );
+
+  it( 'should render with expected content', () => {
+    // Arrange
+    const { container } = render( <MyComponent title="Test" /> );
+
+    // Act & Assert
+    expect( screen.getByText( 'Test' ) ).toBeTruthy();
+  } );
+} );
+```
+
+### Setup File
+
+The `test/unit/setup.js` file configures testing utilities:
+
+```javascript
+// Sets up @testing-library/jest-dom matchers
+import '@testing-library/jest-dom/vitest';
+
+// Runs cleanup after each test
+import { afterEach } from 'vitest';
+import { cleanup } from '@testing-library/react';
+
+afterEach( cleanup );
+```
+
+### Coverage Requirements
+
+- **Branches**: ≥70%
+- **Statements**: ≥80%
+- **Functions**: ≥80%
+- **Lines**: ≥80%
+
+Coverage threshold enforcement prevents regressions in test quality.
+
+## End-to-End Tests (Playwright)
+
+E2E tests verify plugin blocks and functionality in a real WordPress environment.
+
+### Configuration
+
+- **Framework**: [Playwright](https://playwright.dev/)
+- **WordPress Utils**: [@wordpress/e2e-test-utils-playwright](https://github.com/WordPress/gutenberg)
+- **Environment**: wp-env (local WordPress)
+- **Test Directory**: `test/e2e/**/*.spec.js`
+- **Config File**: `playwright.config.js`
+
+### Recommended npm Packages
+
+```json
+{
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@wordpress/e2e-test-utils-playwright": "^3.0.0",
+    "@wordpress/env": "^11.17.0",
+    "axe-core": "^4.14.0",
+    "@axe-core/playwright": "^4.14.0"
+  }
+}
+```
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| **@playwright/test** | ^1.64.0 | Playwright testing framework |
+| **@wordpress/e2e-test-utils-playwright** | ^3.0.0 | WordPress-specific test utilities (admin, editor, blocks) |
+| **@wordpress/env** | ^11.17.0 | Local WordPress development environment (Docker) |
+| **axe-core** | ^4.14.0 | Accessibility testing rules engine |
+| **@axe-core/playwright** | ^4.14.0 | Playwright integration for accessibility testing |
+
+### Quick Commands
+
+```bash
+# Start local WordPress environment
+npm run env:start
+
+# Run all E2E tests
+npm run test:e2e
+
+# Run accessibility tests
+npm run test:e2e:a11y
+
+# Stop the environment
+npm run env:stop
+
+# View HTML report (after running tests)
+npx playwright show-report
+```
+
+### Writing E2E Tests
+
+Example E2E test for {{name}} blocks:
+
+```javascript
+const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+
+test.describe( '{{name}} Blocks', () => {
+  test.beforeEach( async ( { admin } ) => {
+    // Create a new post/page before each test
+    await admin.createNewPost();
+  } );
+
+  test( 'should insert {{block_name}} block', async ( { editor } ) => {
+    // Insert a block
+    await editor.insertBlock( { name: '{{namespace}}/{{block_slug}}' } );
+
+    // Verify it's in the editor
+    const block = await editor.canvas.locator( '[data-type="{{namespace}}/{{block_slug}}"]' );
+    await expect( block ).toBeTruthy();
+  } );
+
+  test( 'should render block on front-end', async ( { page } ) => {
+    // Create post with block
+    // Publish it
+    // Visit front-end
+    // Verify rendering
+  } );
+} );
+```
+
+### Accessibility Testing
+
+E2E accessibility tests use axe-core:
+
+```javascript
+test( 'should have no accessibility violations', async ( { page } ) => {
+  const violations = await page.evaluate( () => {
+    return new Promise( ( resolve ) => {
+      axe.run( ( error, results ) => {
+        resolve( results.violations );
+      } );
+    } );
+  } );
+
+  expect( violations ).toHaveLength( 0 );
+} );
+```
+
+## PHP Unit Tests (PHPUnit)
+
+PHP tests verify plugin functionality and hooks.
+
+### Commands
+
+```bash
+# Run all PHP tests
+composer run test
+
+# Run specific test file
+composer run test tests/php/test-example.php
+
+# Run with verbose output
+composer run test -- --verbose
+```
+
+### Recommended WordPress Testing Packages
+
+```json
+{
+  "require-dev": {
+    "phpunit/phpunit": "^9.5",
+    "yoast/phpunit-polyfills": "^2.0",
+    "brain/monkey": "^2.6",
+    "10up/wp-mock": "^0.5"
+  }
+}
+```
+
+| Package | Purpose |
+|---------|---------|
+| **phpunit/phpunit** | PHP testing framework |
+| **yoast/phpunit-polyfills** | WordPress compatibility layer |
+| **brain/monkey** | WordPress function mocking |
+| **10up/wp-mock** | Mock WordPress functions and classes |
+
+## Static Analysis (PHPStan)
+
+Analyze PHP code for type safety and errors.
+
+### Commands
+
+```bash
+# Run PHPStan analysis
+composer run phpstan
+
+# Generate baseline for violations to fix later
+composer run phpstan -- --generate-baseline
+```
+
+## Recommended Testing Workflow
+
+1. **Unit Tests First** ✅ - Test functions, utilities, components in isolation
+2. **Component Tests** ✅ - Test React components with props/state
+3. **E2E Tests** ✅ - Test blocks in WordPress editor and front-end
+4. **Accessibility** ✅ - Run axe-core checks in E2E tests
+5. **PHP Tests** ✅ - Test backend functionality with PHPUnit
+6. **Static Analysis** ✅ - Run linters and PHPStan
+7. **Coverage Report** ✅ - Verify coverage meets thresholds
+
+## Continuous Integration
+
+GitHub Actions workflow runs tests automatically on:
+- Pull requests to `develop` and `main`
+- Pushes to `develop` and `release/*` branches
+
+Runs (in order):
+1. `npm run lint` - JavaScript, CSS, and JSON linting
+2. `npm run test:unit` - Vitest unit tests with coverage
+3. `npm run test:e2e` - Playwright E2E tests
+4. `composer run test` - PHPUnit PHP tests
+5. `composer run phpstan` - PHPStan static analysis
+
+## Debugging Tests
+
+### Vitest Debugging
+
+```bash
+# Debug with Node Inspector
+node --inspect-brk ./node_modules/vitest/vitest.mjs run
+
+# VS Code launch.json
+{
+  "type": "node",
+  "request": "launch",
+  "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+  "args": ["run"],
+  "console": "integratedTerminal"
+}
+```
+
+### Playwright Debugging
+
+```bash
+# Debug with Playwright Inspector
+PWDEBUG=1 npm run test:e2e
+
+# View recorded trace
+npx playwright show-trace test-results/trace.zip
+
+# Generate HTML report
+npx playwright show-report
+```
+
+### PHPUnit Debugging
+
+```bash
+# Debug with XDebug
+XDEBUG_CONFIG="idekey=phpstorm" composer run test
+
+# Or use --debug flag
+composer run test -- --debug
+```
+
+## Test Patterns for {{name}}
+
+### Testing Block Registration
+
+```javascript
+test( 'blocks are registered', async ( { page } ) => {
+  const blocks = await page.evaluate( () =>
+    window.wp.blocks.getBlockTypes()
+      .map( ( block ) => block.name )
+  );
+
+  expect( blocks ).toContain( '{{namespace}}/{{block_slug}}' );
+} );
+```
+
+### Testing Block Attributes
+
+```javascript
+test( 'block has correct attributes', () => {
+  const block = require( '../../src/blocks/{{block_slug}}/block.json' );
+
+  expect( block.attributes ).toHaveProperty( 'content' );
+  expect( block.attributes.content.type ).toBe( 'string' );
+} );
+```
+
+### Testing REST Endpoints
+
+```javascript
+test( 'REST endpoint returns data', async ( { page } ) => {
+  const response = await page.request.get( '/wp-json/{{namespace}}/v1/data' );
+
+  expect( response.status() ).toBe( 200 );
+  expect( response.json() ).resolves.toBeDefined();
+} );
+```
+
+## Resources
+
+- [Vitest Documentation](https://vitest.dev/)
+- [Playwright Documentation](https://playwright.dev/)
+- [WordPress E2E Utils](https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright)
+- [Testing Library Documentation](https://testing-library.com/)
+- [Block Editor Development Guide](https://developer.wordpress.org/block-editor/)
+- [PHP Testing in WordPress](https://developer.wordpress.org/plugins/testing/)
+- [Accessibility Testing with axe-core](https://www.deque.com/axe/)
+- [PHPStan Documentation](https://phpstan.org/)

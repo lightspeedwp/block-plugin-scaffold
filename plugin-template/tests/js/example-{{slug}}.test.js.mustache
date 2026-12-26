@@ -1,0 +1,187 @@
+/**
+ * Example unit test for {{name}} plugin.
+ *
+ * Tests for a custom functionality, component, hook, or utility.
+ * Replace this file with your actual test cases.
+ *
+ * @see https://vitest.dev/ for Vitest documentation
+ * @see https://testing-library.com/react for React component testing
+ */
+
+import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
+// Example: Import React component testing utilities
+// import { render, screen } from '@testing-library/react';
+// import userEvent from '@testing-library/user-event';
+
+// Example: Import your component or utility
+// import MyComponent from '../../src/components/MyComponent';
+
+describe( '{{name}} - Example Test Suite', () => {
+	/**
+	 * Setup: Run before each test
+	 */
+	beforeEach( () => {
+		// Clear DOM
+		document.body.innerHTML = '';
+
+		// Mock window/global APIs if needed
+		window.localStorage.clear();
+	} );
+
+	/**
+	 * Teardown: Run after each test
+	 */
+	afterEach( () => {
+		// Restore mocked functions
+		vi.clearAllMocks();
+
+		// Clean up after React renders (if testing React components)
+		// cleanup();
+	} );
+
+	describe( 'Example block plugin functionality', () => {
+		it( 'should demonstrate a basic test structure', () => {
+			// Arrange
+			const expected = 'example';
+
+			// Act
+			const actual = 'example';
+
+			// Assert
+			expect( actual ).toBe( expected );
+		} );
+
+		it( 'should demonstrate DOM manipulation testing', () => {
+			// Arrange
+			document.body.innerHTML = `
+				<div class="wp-block-{{slug}}">
+					Block Content
+				</div>
+			`;
+			const element = document.querySelector( '.wp-block-{{slug}}' );
+
+			// Act & Assert
+			expect( element ).toBeTruthy();
+			expect( element.textContent ).toBe( 'Block Content' );
+		} );
+
+		it( 'should demonstrate mocking WordPress API', () => {
+			// Arrange
+			const mockApiFetch = vi.fn( () => Promise.resolve( { data: [] } ) );
+
+			// Act
+			const result = mockApiFetch();
+
+			// Assert
+			expect( mockApiFetch ).toHaveBeenCalled();
+			expect( result ).resolves.toEqual( { data: [] } );
+		} );
+
+		it( 'should demonstrate async API testing', async () => {
+			// Arrange
+			const mockFetch = vi.fn( () =>
+				Promise.resolve( { status: 200, json: () => Promise.resolve( {} ) } )
+			);
+
+			// Act
+			const response = await mockFetch();
+
+			// Assert
+			expect( mockFetch ).toHaveBeenCalled();
+			expect( response.status ).toBe( 200 );
+		} );
+	} );
+
+	describe( 'Example React component testing (if applicable)', () => {
+		it( 'should render component with expected content', () => {
+			// Example for rendering React component:
+			// const { render, screen } = require( '@testing-library/react' );
+			// const { container } = render( <MyComponent title="Test" /> );
+			// expect( screen.getByText( 'Test' ) ).toBeTruthy();
+
+			expect( true ).toBe( true );
+		} );
+
+		it( 'should handle user interactions', async () => {
+			// Example for user interactions:
+			// const { render, screen } = require( '@testing-library/react' );
+			// const userEvent = require( '@testing-library/user-event' ).default;
+			// const { container } = render( <MyComponent /> );
+			// const button = screen.getByRole( 'button' );
+			// await userEvent.click( button );
+			// expect( container.querySelector( '.active' ) ).toBeTruthy();
+
+			expect( true ).toBe( true );
+		} );
+	} );
+
+	describe( 'Example WordPress block testing', () => {
+		it( 'should validate block attributes', () => {
+			// Example: Test block attributes structure
+			const blockAttributes = {
+				content: 'Test content',
+				alignment: 'left',
+				className: '{{slug}}-custom-class',
+			};
+
+			expect( blockAttributes ).toHaveProperty( 'content' );
+			expect( blockAttributes.alignment ).toMatch( /^(left|center|right)$/ );
+		} );
+
+		it( 'should handle block serialization', () => {
+			// Example: Test block save/render output
+			const blockContent = '<!-- wp:{{namespace}}/{{block_slug}} -->\n<!-- /wp:{{namespace}}/{{block_slug}} -->';
+
+			expect( blockContent ).toContain( '<!-- wp:{{namespace}}/{{block_slug}}' );
+		} );
+	} );
+
+	describe( 'Example error handling', () => {
+		it( 'should handle null/undefined gracefully', () => {
+			// Arrange
+			const result = null;
+
+			// Act & Assert
+			expect( result ).toBeNull();
+			expect( result ).not.toBeDefined();
+		} );
+
+		it( 'should catch and handle errors', () => {
+			// Arrange
+			const throwError = () => {
+				throw new Error( 'Test error' );
+			};
+
+			// Act & Assert
+			expect( throwError ).toThrow( 'Test error' );
+		} );
+	} );
+} );
+
+/**
+ * Testing tips for {{name}}:
+ *
+ * 1. Test one thing per test - single responsibility principle
+ * 2. Use descriptive test names that explain what is being tested
+ * 3. Follow the Arrange-Act-Assert pattern
+ * 4. Mock external dependencies (API calls, block editor, etc.)
+ * 5. Test edge cases and error conditions
+ * 6. Use beforeEach/afterEach to avoid duplication
+ * 7. Keep tests isolated - don't rely on test order or state
+ * 8. Aim for 80%+ code coverage
+ *
+ * WordPress/Gutenberg specific tips:
+ * - Mock wp.blocks, wp.apiFetch, wp.data when needed
+ * - Test block.json validation separately
+ * - Test block attributes, save/render separately
+ * - Use @wordpress/e2e-test-utils-playwright for integration tests
+ *
+ * Run tests:
+ * npm run test:unit              # Run all unit tests once
+ * npm run test:unit:watch       # Run tests in watch mode
+ * npm run test:unit:coverage    # Run tests with coverage report
+ *
+ * Additional resources:
+ * @see https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright
+ * @see https://developer.wordpress.org/block-editor/
+ */

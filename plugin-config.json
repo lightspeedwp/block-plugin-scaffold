@@ -1,5 +1,5 @@
 {
-  "plugin_slug": "{{plugin_slug}}",
+  "slug": "{{slug}}",
   "name": "{{name}}",
   "author": "{{author}}"
 }

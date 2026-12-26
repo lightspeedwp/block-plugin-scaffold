@@ -33,6 +33,8 @@ abstract class TestCase extends PolyfillTestCase {
 	 * @return void
 	 */
 	protected function tear_down() {
+		// Count Brain Monkey and Mockery expectations as assertions.
+		$this->addToAssertionCount( \Mockery::getContainer()->mockery_getExpectationCount() );
 		Monkey\tearDown();
 		parent::tear_down();
 	}

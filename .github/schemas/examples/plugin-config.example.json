@@ -7,10 +7,10 @@
   "author": "LightSpeed",
   "author_uri": "https://lightspeedwp.agency",
   "description": "A sample plugin config for schema validation.",
-  "plugin_uri": "https://example.com/plugin",
+  "repository_url": "https://github.com/lightspeedwp/example-plugin",
   "license": "GPL-3.0-or-later",
   "license_uri": "https://www.gnu.org/licenses/gpl-3.0.html",
-  "requires_wp": "6.5",
-  "tested_up_to": "6.7",
-  "requires_php": "8.0"
+  "min_wp_version": "6.5",
+  "tested_wp_version": "6.7",
+  "min_php_version": "8.0"
 }

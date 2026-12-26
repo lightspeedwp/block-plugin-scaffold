@@ -28,6 +28,11 @@ const schemaPath = path.join(
 	scaffoldDir,
 	'.github/schemas/plugin-config.schema.json'
 );
+const baseSchemaPath = path.join(
+	scaffoldDir,
+	'.github/schemas/base-config.schema.json'
+);
+
 // License URIs for the schema's supported license identifiers.
 const LICENSE_URIS = {
 	'GPL-2.0-or-later': 'https://www.gnu.org/licenses/gpl-2.0.html',
@@ -35,6 +40,14 @@ const LICENSE_URIS = {
 	MIT: 'https://opensource.org/licenses/MIT',
 	'Apache-2.0': 'https://www.apache.org/licenses/LICENSE-2.0',
 };
+
+// Initialize AJV schema validator globally
+// Pre-load base schema so it's available for $ref resolution
+const baseSchemaContent = fs.readFileSync(baseSchemaPath, 'utf8');
+const baseSchema = JSON.parse(baseSchemaContent);
+
+const ajvInstance = new Ajv2020({ allErrors: true, strict: false });
+ajvInstance.addSchema(baseSchema, baseSchema.$id);
 
 // Every file a generated plugin is rendered from. The rest of the scaffold is
 // the generator's own tooling and is never copied.
@@ -346,8 +359,7 @@ function validateConfig(config) {
 		console.warn = () => {};
 	}
 
-	const ajv = new Ajv2020({ allErrors: true, strict: false });
-	const validate = ajv.compile(schema);
+	const validate = ajvInstance.compile(schema);
 	const valid = validate(config);
 
 	// Restore console.warn
@@ -396,6 +408,34 @@ function outputPath(destPath) {
 function applyDefaults(config, now = new Date()) {
 	const result = { ...config };
 
+	// Deprecation mapping: map old field names to new ones for backward compatibility
+	const deprecationWarnings = [];
+
+	if (result.plugin_slug && !result.slug) {
+		result.slug = result.plugin_slug;
+		deprecationWarnings.push('Field "plugin_slug" is deprecated; use "slug" instead');
+	}
+
+	if (result.requires_wp && !result.min_wp_version) {
+		result.min_wp_version = result.requires_wp;
+		deprecationWarnings.push('Field "requires_wp" is deprecated; use "min_wp_version" instead');
+	}
+
+	if (result.requires_php && !result.min_php_version) {
+		result.min_php_version = result.requires_php;
+		deprecationWarnings.push('Field "requires_php" is deprecated; use "min_php_version" instead');
+	}
+
+	if (result.tested_up_to && !result.tested_wp_version) {
+		result.tested_wp_version = result.tested_up_to;
+		deprecationWarnings.push('Field "tested_up_to" is deprecated; use "tested_wp_version" instead');
+	}
+
+	// Log deprecation warnings if any
+	deprecationWarnings.forEach(msg => {
+		output('warn', `Deprecation: ${msg}`);
+	});
+
 	// Derive functional-only mode from the content_model flag. When true,
 	// downstream generation steps skip all post-type/taxonomy scaffolding
 	// regardless of legacy cpt_slug/post_types normalization below.
@@ -411,14 +451,14 @@ function applyDefaults(config, now = new Date()) {
 
 	// Set defaults
 	result.version = result.version || '1.0.0';
-	result.requires_wp = result.requires_wp || '6.5';
-	result.requires_php = result.requires_php || '8.0';
+	result.min_wp_version = result.min_wp_version || '6.5';
+	result.min_php_version = result.min_php_version || '8.0';
 	result.license = result.license || 'GPL-2.0-or-later';
 	// readme.txt and plugin header values. Undefined placeholders render as
 	// empty strings, so these must always resolve to something valid.
 	result.license_uri =
 		result.license_uri || LICENSE_URIS[result.license] || '';
-	result.tested_up_to = result.tested_up_to || result.requires_wp;
+	result.tested_wp_version = result.tested_wp_version || result.min_wp_version;
 	// Repository for package.json homepage, repository and bugs, which the
 	// WordPress package lint requires.
 	result.repository_url = (
