@@ -19,6 +19,8 @@ Phase 2 ([lightspeedwp/ls-test#2](https://github.com/lightspeedwp/ls-test/pull/2
 
 The phase 2 audit (`TOOLCHAIN-AUDIT.md` in `ls-test`) also found defects in the scaffold's own templates that the move-back must carry over: the slider `block.json` attributes, `extractImageData()`, missing `__` imports, the paragraph-prefix globals, and `phpcs.xml` exclusions that hid `inc/` from lint (D16–D24).
 
+**Update (2026-12-26)**: Scaffolds migrated from Dependabot to Renovate. All `.github/dependabot.yml` configs have been replaced with `.github/renovate.json` configs with the same settings (weekly updates, max 5 concurrent PRs per ecosystem, semantic commits). Changelog workflows updated to skip changelog requirement for both `dependabot` and `renovate` bot PRs.
+
 ---
 
 ## R1. Where the template tags live

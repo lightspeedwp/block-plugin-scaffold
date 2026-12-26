@@ -30,7 +30,7 @@ const schemaPath = path.join(
 );
 const baseSchemaPath = path.join(
 	scaffoldDir,
-	'.github/schemas/base-config.schema.json'
+	'../.github/schemas/base-config.schema.json'
 );
 
 // License URIs for the schema's supported license identifiers.
@@ -724,31 +724,45 @@ const FILTERS = [
 // other tag with no value fails generation (see findUnsetTags()).
 const OPTIONAL_TAGS = { author_uri: '' };
 
-// Copied as they are: mustache.js would read GitHub Actions `${{ ... }}`
-// expressions, and Spec Kit's `{{args}}` and `{{ inputs.* }}` placeholders,
-// as tags. Paths are relative to plugin-template/.
-// The WordPress skills vendored by scripts/sync-agent-skills.ts are unmodified
-// upstream copies, so they are never rendered either.
-const UNRENDERED_PATHS = [
-	'.github/workflows',
-	'.gemini/commands',
-	'.specify/workflows',
-	...require('./agent-skills.json').skills.map(
-		(skill) => `.agents/skills/${skill}`
-	),
-];
+/**
+ * Load the .mustacheignore file and return an array of unrendered paths.
+ * Returns an array of unrendered paths relative to plugin-template/
+ */
+function loadMustacheIgnore() {
+	const ignoreFilePath = path.join( PLUGIN_TEMPLATE_DIR, '.mustacheignore' );
+	const unrenderedPaths = [];
+
+	if ( ! fs.existsSync( ignoreFilePath ) ) {
+		return unrenderedPaths;
+	}
+
+	try {
+		const content = fs.readFileSync( ignoreFilePath, 'utf8' );
+		content
+			.split( '\n' )
+			.map( ( line ) => line.trim() )
+			.filter( ( line ) => line && ! line.startsWith( '#' ) )
+			.forEach( ( line ) => {
+				unrenderedPaths.push( line.replace( /\/$/, '' ) );
+			} );
+	} catch ( error ) {
+		log( 'WARN', `Failed to load .mustacheignore: ${ error.message }` );
+	}
+
+	return unrenderedPaths;
+}
+
+// Cache of unrendered paths from .mustacheignore
+const unrenderedPaths = loadMustacheIgnore();
 
 /**
- * Whether a plugin-template/ path is copied without rendering.
- *
- * @param {string} relativePath Path relative to plugin-template/.
- * @return {boolean} True when the file is not rendered.
+ * Check if a file path relative to plugin-template/ should skip mustache rendering
  */
-function isUnrendered(relativePath) {
-	return UNRENDERED_PATHS.some(
-		(unrendered) =>
-			relativePath === unrendered ||
-			relativePath.startsWith(`${unrendered}/`)
+function isUnrenderedPath( relativePath ) {
+	return unrenderedPaths.some(
+		( unrenderedPath ) =>
+			relativePath === unrenderedPath ||
+			relativePath.startsWith( `${ unrenderedPath }/` )
 	);
 }
 
@@ -841,7 +855,7 @@ function copyFileWithReplacement(srcPath, destPath, config) {
 	try {
 		const content = fs.readFileSync(srcPath, 'utf8');
 		const file = path.relative(PLUGIN_TEMPLATE_DIR, srcPath);
-		const replaced = isUnrendered(file)
+		const replaced = isUnrenderedPath(file)
 			? content
 			: renderTemplate(content, config, file);
 
@@ -1019,7 +1033,7 @@ function processFilesInPlace(targetDir, config) {
 			} else {
 				// Process file content
 				const fileContent = fs.readFileSync(fullPath, 'utf8');
-				const newContent = isUnrendered(relativePath)
+				const newContent = isUnrenderedPath(relativePath)
 					? fileContent
 					: renderTemplate(fileContent, config, relativePath);
 
@@ -1972,7 +1986,7 @@ function generateComposerJson(outputDir, config) {
 			},
 		],
 		require: {
-			php: `>=${config.requires_php}`,
+			php: `>=${config.min_php_version}`,
 		},
 		'require-dev': STANDARD_TOOLCHAIN.composer['require-dev'],
 		scripts: STANDARD_TOOLCHAIN.composer.scripts,
@@ -2136,8 +2150,8 @@ The site runs at <http://localhost:8888>. See DEVELOPMENT.md for every command.
 
 ## Requirements
 
-- WordPress ${config.requires_wp}+
-- PHP ${config.requires_php}+
+- WordPress ${config.min_wp_version}+
+- PHP ${config.min_php_version}+
 - Node.js 24.18+ (for development)
 - Secure Custom Fields plugin
 

@@ -1,18 +1,14 @@
 # .mustacheignore
-
 # List of files or directories (relative to repo root) to ignore during mustache variable scan
 
-# Example patterns
+# CI/CD workflows
+.github/workflows/
 
-# node_modules/
-
-# build/
-
-docs/
-
-# Copied without rendering (UNRENDERED_PATHS in scripts/generate-plugin.js):
-# their {{ ... }} tags belong to Spec Kit and Gemini CLI, not the generator.
-.specify/workflows/
+# Gemini CLI commands (vendor code)
 .gemini/commands/
 
-# src/experimental/
+# Spec Kit workflows (vendor code)
+.specify/workflows/
+
+# Synced agent skills (vendor code)
+.agents/skills/

@@ -1,0 +1,20 @@
+# Mustache rendering exclusions for block plugin scaffold
+#
+# Paths listed here are copied without mustache variable replacement.
+# These are typically CI/agent/workflow files that contain their own template syntax.
+#
+# Format: One path per line, relative to plugin-template/
+# Directories can include trailing slash or not; both match.
+# Lines starting with # are comments.
+
+# GitHub Actions workflows use ${{ }}  syntax
+.github/workflows
+
+# Gemini agent commands use {{ }} for arguments
+.gemini/commands
+
+# Spec Kit workflows use {{ }} for Spec Kit placeholders
+.specify/workflows
+
+# Vendored WordPress agent skills are unmodified upstream copies
+.agents/skills

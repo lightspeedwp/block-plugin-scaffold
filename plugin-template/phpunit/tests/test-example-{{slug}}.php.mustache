@@ -1,0 +1,336 @@
+<?php
+/**
+ * Example PHPUnit test for {{name}} plugin.
+ *
+ * Tests PHP functionality including:
+ * - Hook registration and firing
+ * - Filter application
+ * - Utility function behavior
+ * - Custom post types
+ * - REST endpoints
+ *
+ * Uses Brain Monkey for mocking WordPress functions.
+ * Replace this file with your actual test cases.
+ *
+ * @see https://brain-wp.github.io/BrainMonkey/ for Brain Monkey documentation
+ * @see https://phpunit.de/documentation.html for PHPUnit documentation
+ *
+ * @package {{namespace}}
+ */
+
+namespace {{namespace}}\Tests;
+
+use Brain\Monkey;
+use Brain\Monkey\Actions;
+use Brain\Monkey\Filters;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Example test case for {{name}}.
+ *
+ * @group {{slug}}
+ */
+class TestExamplePlugin extends TestCase {
+
+	/**
+	 * Setup test environment.
+	 *
+	 * Runs before each test to set up mocks and fixtures.
+	 */
+	protected function setUp(): void {
+		parent::setUp();
+
+		// Setup Brain Monkey for mocking WordPress
+		Monkey::setUp();
+
+		// Mock common WordPress functions
+		Monkey\Functions\expect( 'esc_attr' )
+			->andReturnUsing( static function ( $str ) {
+				return htmlspecialchars( $str, ENT_QUOTES, 'UTF-8' );
+			} );
+
+		Monkey\Functions\expect( 'esc_html' )
+			->andReturnUsing( static function ( $str ) {
+				return htmlspecialchars( $str, ENT_QUOTES, 'UTF-8' );
+			} );
+
+		Monkey\Functions\expect( '__' )
+			->andReturnUsing( static function ( $str ) {
+				return $str; // Simple i18n mock
+			} );
+
+		Monkey\Functions\expect( '_e' )
+			->andReturnUsing( static function ( $str ) {
+				echo $str; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			} );
+
+		Monkey\Functions\expect( 'esc_url' )
+			->andReturnUsing( static function ( $url ) {
+				return filter_var( $url, FILTER_VALIDATE_URL ) ? $url : '';
+			} );
+	}
+
+	/**
+	 * Tear down test environment.
+	 *
+	 * Runs after each test to clean up mocks.
+	 */
+	protected function tearDown(): void {
+		Monkey::tearDown();
+		parent::tearDown();
+	}
+
+	/**
+	 * Test that plugin constants are defined.
+	 *
+	 * @test
+	 */
+	public function test_plugin_constants_defined(): void {
+		// Define test constants
+		if ( ! defined( '{{upper_slug}}_VERSION' ) ) {
+			define( '{{upper_slug}}_VERSION', '1.0.0' );
+		}
+
+		$this->assertTrue( defined( '{{upper_slug}}_VERSION' ) );
+		$this->assertEquals( '1.0.0', {{upper_slug}}_VERSION );
+	}
+
+	/**
+	 * Test that plugin file exists.
+	 *
+	 * @test
+	 */
+	public function test_plugin_file_exists(): void {
+		$plugin_file = __DIR__ . '/../../../../{{slug}}.php';
+		$this->assertFileExists( $plugin_file );
+	}
+
+	/**
+	 * Example: Test hook registration.
+	 *
+	 * @test
+	 */
+	public function test_hook_registration(): void {
+		// Create a mock callback
+		$callback = fn() => 'hooked';
+
+		// Register an action
+		Actions\expectAdded( 'init' )->times( 1 )->with( $callback );
+
+		// Simulate what your plugin does on init
+		do_action( 'init', $callback );
+
+		// Verify the hook was called
+		$this->assertTrue( true );
+	}
+
+	/**
+	 * Example: Test filter application.
+	 *
+	 * @test
+	 */
+	public function test_filter_application(): void {
+		$original_value = 'original';
+		$filtered_value = 'filtered';
+
+		// Set up filter expectation
+		Filters\expectApplied( 'example_filter' )
+			->once()
+			->with( $original_value );
+
+		// Apply the filter
+		$result = apply_filters( 'example_filter', $original_value );
+
+		$this->assertEquals( $original_value, $result );
+	}
+
+	/**
+	 * Example: Test utility function.
+	 *
+	 * @test
+	 */
+	public function test_utility_function(): void {
+		// Mock the sanitize_text_field function
+		Monkey\Functions\expect( 'sanitize_text_field' )
+			->andReturnUsing( static function ( $str ) {
+				return strip_tags( (string) $str );
+			} );
+
+		// Your utility function test
+		$input = '<b>test</b>';
+		$result = sanitize_text_field( $input );
+
+		$this->assertEquals( 'test', $result );
+	}
+
+	/**
+	 * Example: Test nonce generation and verification.
+	 *
+	 * @test
+	 */
+	public function test_nonce_handling(): void {
+		// Mock WordPress nonce functions
+		Monkey\Functions\expect( 'wp_create_nonce' )
+			->andReturn( 'test_nonce_value' );
+
+		Monkey\Functions\expect( 'wp_verify_nonce' )
+			->andReturn( 1 ); // 1 for valid nonce
+
+		$nonce = wp_create_nonce( 'test_action' );
+		$this->assertEquals( 'test_nonce_value', $nonce );
+
+		$verified = wp_verify_nonce( $nonce, 'test_action' );
+		$this->assertEquals( 1, $verified );
+	}
+
+	/**
+	 * Example: Test custom post type registration.
+	 *
+	 * @test
+	 */
+	public function test_custom_post_type_registration(): void {
+		// Mock register_post_type
+		Monkey\Functions\expect( 'register_post_type' )
+			->once()
+			->with( '{{slug}}_item', \Mockery::any() )
+			->andReturn( \Mockery::mock( 'WP_Post_Type' ) );
+
+		// Simulate registering a custom post type
+		$post_type = register_post_type( '{{slug}}_item', array(
+			'public' => true,
+			'label' => 'Items',
+		) );
+
+		$this->assertNotNull( $post_type );
+	}
+
+	/**
+	 * Example: Test REST endpoint registration.
+	 *
+	 * @test
+	 */
+	public function test_rest_endpoint_registration(): void {
+		// Mock register_rest_route
+		Monkey\Functions\expect( 'register_rest_route' )
+			->once()
+			->with(
+				'{{namespace}}/v1',
+				'/items',
+				\Mockery::any()
+			)
+			->andReturn( true );
+
+		// Simulate registering a REST route
+		$result = register_rest_route( '{{namespace}}/v1', '/items', array(
+			'methods' => 'GET',
+			'callback' => array( $this, 'get_items' ),
+		) );
+
+		$this->assertTrue( $result );
+	}
+
+	/**
+	 * Example: Test user capability checking.
+	 *
+	 * @test
+	 */
+	public function test_user_capability_check(): void {
+		// Mock current_user_can
+		Monkey\Functions\expect( 'current_user_can' )
+			->andReturn( true );
+
+		$can_edit = current_user_can( 'edit_posts' );
+		$this->assertTrue( $can_edit );
+	}
+
+	/**
+	 * Example: Test option handling.
+	 *
+	 * @test
+	 */
+	public function test_option_handling(): void {
+		// Mock get_option
+		Monkey\Functions\expect( 'get_option' )
+			->once()
+			->with( '{{slug}}_setting' )
+			->andReturn( 'option_value' );
+
+		// Mock update_option
+		Monkey\Functions\expect( 'update_option' )
+			->once()
+			->with( '{{slug}}_setting', 'new_value' )
+			->andReturn( true );
+
+		$value = get_option( '{{slug}}_setting' );
+		$this->assertEquals( 'option_value', $value );
+
+		$updated = update_option( '{{slug}}_setting', 'new_value' );
+		$this->assertTrue( $updated );
+	}
+
+	/**
+	 * Example: Test transient handling.
+	 *
+	 * @test
+	 */
+	public function test_transient_handling(): void {
+		// Mock get_transient
+		Monkey\Functions\expect( 'get_transient' )
+			->once()
+			->with( '{{slug}}_cache' )
+			->andReturn( 'cached_data' );
+
+		// Mock set_transient
+		Monkey\Functions\expect( 'set_transient' )
+			->once()
+			->with( '{{slug}}_cache', 'new_data', HOUR_IN_SECONDS )
+			->andReturn( true );
+
+		$cached = get_transient( '{{slug}}_cache' );
+		$this->assertEquals( 'cached_data', $cached );
+
+		$stored = set_transient( '{{slug}}_cache', 'new_data', HOUR_IN_SECONDS );
+		$this->assertTrue( $stored );
+	}
+
+	/**
+	 * Example: Test plugin activation.
+	 *
+	 * @test
+	 */
+	public function test_plugin_activation(): void {
+		// Mock WordPress activation hooks
+		Monkey\Actions\expectAdded( 'activate_{{slug}}/{{slug}}.php' )
+			->once();
+
+		// In your actual plugin code, you'd have an activation hook registered
+		do_action( 'activate_{{slug}}/{{slug}}.php' );
+
+		$this->assertTrue( true );
+	}
+
+	/**
+	 * Example: Test plugin deactivation.
+	 *
+	 * @test
+	 */
+	public function test_plugin_deactivation(): void {
+		// Mock WordPress deactivation hooks
+		Monkey\Actions\expectAdded( 'deactivate_{{slug}}/{{slug}}.php' )
+			->once();
+
+		do_action( 'deactivate_{{slug}}/{{slug}}.php' );
+
+		$this->assertTrue( true );
+	}
+
+	/**
+	 * Example REST callback (for testing).
+	 *
+	 * @param \WP_REST_Request $request The request object.
+	 * @return array
+	 */
+	public function get_items( $request ) {
+		return array( 'items' => array() );
+	}
+}

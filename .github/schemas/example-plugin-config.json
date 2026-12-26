@@ -1,0 +1,69 @@
+{
+	"name": "Example Block Plugin",
+	"slug": "example-block-plugin",
+	"description": "An example WordPress multi-block plugin built from the scaffold.",
+	"version": "1.0.0",
+	"author": "Your Name",
+	"author_uri": "https://example.com",
+	"license": "GPL-2.0-or-later",
+	"license_uri": "https://www.gnu.org/licenses/gpl-2.0.html",
+	"min_wp_version": "6.5",
+	"tested_wp_version": "6.7",
+	"min_php_version": "8.0",
+	"repository_url": "https://github.com/lightspeedwp/example-block-plugin",
+	"namespace": "lightspeed_example",
+	"textdomain": "example-block-plugin",
+	"contributors": "yourname",
+	"content_model": "custom",
+	"blocks": ["example-block"],
+	"post_types": [
+		{
+			"slug": "example",
+			"singular": "Example",
+			"plural": "Examples",
+			"supports": ["title", "editor", "thumbnail", "excerpt"],
+			"has_archive": true,
+			"public": true,
+			"menu_icon": "dashicons-admin-post",
+			"taxonomies": ["category", "tag"]
+		}
+	],
+	"taxonomies": [
+		{
+			"slug": "category",
+			"singular": "Category",
+			"plural": "Categories",
+			"hierarchical": true,
+			"post_types": ["example"]
+		},
+		{
+			"slug": "tag",
+			"singular": "Tag",
+			"plural": "Tags",
+			"hierarchical": false,
+			"post_types": ["example"]
+		}
+	],
+	"fields": [
+		{
+			"post_type": "example",
+			"field_group": [
+				{
+					"name": "example_text",
+					"label": "Example Text",
+					"type": "text",
+					"required": false,
+					"placeholder": "Enter some text"
+				},
+				{
+					"name": "example_number",
+					"label": "Example Number",
+					"type": "number",
+					"required": false,
+					"min": 0,
+					"max": 100
+				}
+			]
+		}
+	]
+}

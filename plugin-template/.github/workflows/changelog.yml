@@ -38,8 +38,8 @@ jobs:
             // Webhooks name bots "slug[bot]"; compare on the bare slug.
             const author = pr.user.login.replace( /\[bot\]$/, '' );
 
-            if ( author === 'dependabot' ) {
-              core.info( 'Dependabot pull request: no changelog entry needed.' );
+            if ( author === 'dependabot' || author === 'renovate' ) {
+              core.info( 'Dependency bot pull request: no changelog entry needed.' );
               return;
             }
 

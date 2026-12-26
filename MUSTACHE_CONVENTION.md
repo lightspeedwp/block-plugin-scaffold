@@ -33,6 +33,23 @@ The pattern `filename.{{variable}}.mustache` is used so that:
 2. The `.mustache` extension signals that the file needs processing
 3. Build tools know to strip the `.mustache` extension and handle the `{{variable}}` part
 
+### Skipping mustache rendering: `.mustacheignore`
+
+The `.mustacheignore` file (at `plugin-template/.mustacheignore`) lists paths that should be copied without mustache rendering. This is essential for files that contain their own template syntax:
+
+- **GitHub Actions workflows** (`.github/workflows/`) use `${{ }}` syntax
+- **Gemini commands** (`.gemini/commands/`) use `{{ }}` for Gemini-specific placeholders
+- **Spec Kit workflows** (`.specify/workflows/`) use `{{ }}` for Spec Kit substitutions
+- **Vendored agent skills** (`.agents/skills/`) are unmodified upstream copies
+
+**When to add new unrendered paths:**
+
+1. **If adding files with conflicting template syntax**: Does the file use `{{ }}` or similar syntax that would clash with mustache? Add the path to `.mustacheignore`.
+2. **If vendoring external files**: Are these unmodified copies (e.g., from WordPress core or another upstream)? Add the path to prevent accidental rendering.
+3. **If adding CI/tooling configs**: Do these have their own template language (GitHub Actions, Spec Kit, Terraform, CloudFormation)? Add the path.
+
+Format: one path per line, relative to `plugin-template/`. Lines starting with `#` are comments. The generator will copy files in these paths unchanged, preserving their original syntax.
+
 ### Exceptions
 
 Files in directories listed in `.mustacheignore` are copied without mustache processing and do not need the `.mustache` extension. See `.mustacheignore` for the full list.

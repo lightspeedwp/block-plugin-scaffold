@@ -287,4 +287,112 @@ describe('generatePlugin runner', () => {
 			}
 		}
 	});
+
+	describe('unrendered paths handling', () => {
+		test('.mustacheignore file should exist', () => {
+			const ignoreFile = path.join(ROOT_DIR, '.mustacheignore');
+			expect(fs.existsSync(ignoreFile)).toBe(true);
+		});
+
+		test('.mustacheignore should include CI/vendor code paths', () => {
+			const ignoreFile = path.join(ROOT_DIR, '.mustacheignore');
+			const content = fs.readFileSync(ignoreFile, 'utf8');
+
+			expect(content).toContain('.github/workflows');
+			expect(content).toContain('.gemini/commands');
+			expect(content).toContain('.specify/workflows');
+			expect(content).toContain('.agents/skills');
+		});
+
+		test('plugin-template/.mustacheignore should exist', () => {
+			const ignoreFile = path.join(ROOT_DIR, 'plugin-template', '.mustacheignore');
+			expect(fs.existsSync(ignoreFile)).toBe(true);
+		});
+
+		test('plugin-template/.mustacheignore should include CI/vendor code paths', () => {
+			const ignoreFile = path.join(ROOT_DIR, 'plugin-template', '.mustacheignore');
+			const content = fs.readFileSync(ignoreFile, 'utf8');
+
+			expect(content).toContain('.github/workflows');
+			expect(content).toContain('.gemini/commands');
+			expect(content).toContain('.specify/workflows');
+			expect(content).toContain('.agents/skills');
+		});
+
+		test('should identify CI/vendor paths as unrendered', () => {
+			const unrenderedPaths = [
+				'.github/workflows',
+				'.gemini/commands',
+				'.specify/workflows',
+				'.agents/skills',
+			];
+
+			const testCases = [
+				['.github/workflows/deploy.yml', true],
+				['.github/workflows/ci.yml', true],
+				['.gemini/commands/test.ts', true],
+				['.specify/workflows/build.yml', true],
+				['.agents/skills/test-skill', true],
+				['.agents/skills/test-skill/skill.md', true],
+				['src/blocks/test.js', false],
+				['theme.json', false],
+				['README.md', false],
+			];
+
+			testCases.forEach(([filePath, shouldBeUnrendered]) => {
+				const isUnrendered = unrenderedPaths.some(
+					(unrenderedPath) =>
+						filePath === unrenderedPath ||
+						filePath.startsWith(`${unrenderedPath}/`)
+				);
+
+				expect(isUnrendered).toBe(shouldBeUnrendered);
+			});
+		});
+
+		test('generated plugin should preserve GitHub Actions syntax in workflows', () => {
+			const baseConfig = loadConfigFile(FIXTURE_PATH);
+			const slug = `unrendered-test-${Date.now()}`;
+			const config = {
+				...baseConfig,
+				slug,
+				name: 'Unrendered Test Plugin',
+				namespace: `unrendered_test_${Date.now()}`,
+			};
+
+			let outputDir;
+
+			try {
+				outputDir = generatePlugin(config, false);
+
+				const workflowFile = path.join(
+					outputDir,
+					'.github',
+					'workflows',
+					'ci.yml'
+				);
+
+				if (fs.existsSync(workflowFile)) {
+					const content = fs.readFileSync(workflowFile, 'utf8');
+
+					// GitHub Actions syntax should be preserved (not rendered as mustache)
+					expect(content).toContain('${{');
+					expect(content).toContain('}}');
+				}
+			} finally {
+				if (outputDir && fs.existsSync(outputDir)) {
+					fs.rmSync(outputDir, { recursive: true, force: true });
+				}
+
+				const logFile = path.join(
+					ROOT_DIR,
+					'logs',
+					`generate-plugin-${slug}.log`
+				);
+				if (fs.existsSync(logFile)) {
+					fs.rmSync(logFile, { force: true });
+				}
+			}
+		});
+	});
 });

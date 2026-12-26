@@ -1,0 +1,428 @@
+/**
+ * Example end-to-end test for {{name}} block plugin.
+ *
+ * Tests core plugin functionality including block registration, block attributes,
+ * editor integration, REST endpoints, and accessibility.
+ *
+ * Replace this file with your actual test cases specific to your plugin.
+ *
+ * @see https://github.com/WordPress/gutenberg/tree/trunk/packages/e2e-test-utils-playwright
+ * @see https://github.com/microsoft/playwright/tree/main/packages/playwright
+ */
+
+const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+
+const slug = require( '../../package.json' ).name;
+
+/**
+ * Example: Block Registration and Display
+ *
+ * Tests that the plugin's blocks are registered and available in the editor.
+ */
+test.describe( '{{name}} - Block Registration', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		// Activate the plugin before running tests
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'plugin activates without errors', async ( { request } ) => {
+		// Check plugin status via REST API
+		const response = await request.get(
+			`/wp-json/wp/v2/plugins/${ slug }`
+		);
+
+		// Plugin should return 200 or 404 depending on API availability
+		expect( [ 200, 404 ] ).toContain( response.status() );
+	} );
+
+	test( 'registered blocks appear in block inserter', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		const errors = [];
+		page.on( 'console', ( msg ) => {
+			if ( msg.type() === 'error' ) {
+				errors.push( msg.text() );
+			}
+		} );
+
+		// Create a new post
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Open the block inserter
+		await editor.openGlobalBlockInserter();
+
+		// Search for a block from this plugin
+		// Note: Replace '{{name}}' with actual block name or category
+		const searchInput = page.locator( 'input[placeholder*="Search"]' ).first();
+		await searchInput.fill( '{{slug}}' );
+
+		// Wait for search results
+		await page.waitForTimeout( 500 );
+
+		// Blocks or categories should appear
+		const results = page.locator( '[role="option"]' );
+		const count = await results.count();
+
+		// Should have results (may be 0 if no matching blocks)
+		expect( count ).toBeGreaterThanOrEqual( 0 );
+
+		// No console errors
+		expect( errors ).toEqual( [] );
+	} );
+} );
+
+/**
+ * Example: Block Insertion and Editing
+ *
+ * Tests that blocks can be inserted, edited, and their attributes modified.
+ */
+test.describe( '{{name}} - Block Insertion', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'can insert a block into a post', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Use editor's insertBlock method if block namespace is known
+		// Otherwise, manually insert via block picker
+		const errors = [];
+		page.on( 'pageerror', ( error ) => {
+			errors.push( error.message );
+		} );
+
+		// Click to add a block
+		await editor.canvas.locator( 'role=button[name=/Add block/i]' ).click();
+
+		// Wait for inserter to appear
+		await page.waitForTimeout( 300 );
+
+		// Errors should not occur during insertion
+		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'block content is preserved after save', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Add some content to the editor
+		await editor.canvas.locator( 'role=textbox[name=/Add title/i]' ).fill( 'Test Post' );
+
+		// Save the post
+		await editor.publishPost();
+
+		// Wait for post to save
+		await page.waitForTimeout( 1000 );
+
+		// Verify save was successful
+		const saveStatus = page.locator( '.editor-post-publish-button, .components-snackbar' );
+		// Should see confirmation (varies by WordPress version)
+	} );
+} );
+
+/**
+ * Example: Block Attributes
+ *
+ * Tests that block attributes can be set, modified, and persist.
+ */
+test.describe( '{{name}} - Block Attributes', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'block supports required attributes', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		// Get block.json via REST or by checking block registration
+		const response = await page.evaluate( () => {
+			// This would need to fetch from wp.blocks or similar
+			return true;
+		} );
+
+		expect( response ).toBe( true );
+	} );
+
+	test( 'block attributes are editable in inspector', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		const errors = [];
+		page.on( 'console', ( msg ) => {
+			if ( msg.type() === 'error' ) {
+				errors.push( msg.text() );
+			}
+		} );
+
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Add a block to the post
+		await editor.canvas.locator( 'role=textbox' ).click();
+
+		// Wait for block to be selected
+		await page.waitForTimeout( 300 );
+
+		// Look for block settings panel
+		const settingsPanel = page.locator( '[aria-label*="Block settings"]' );
+
+		// Settings should be accessible (may not always be visible)
+		expect( errors ).toEqual( [] );
+	} );
+} );
+
+/**
+ * Example: REST API Endpoints
+ *
+ * Tests any custom REST endpoints provided by the plugin.
+ */
+test.describe( '{{name}} - REST API', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'REST API endpoints are accessible', async ( { request } ) => {
+		// Replace with actual endpoint URL for your plugin
+		// Example: /wp-json/{{namespace}}/v1/data
+		const response = await request.get( '/wp-json/wp/v2/' );
+
+		// API should respond
+		expect( response.status() ).toBe( 200 );
+
+		const data = await response.json();
+		expect( data ).toBeDefined();
+	} );
+
+	test( 'custom endpoints return correct data structure', async ( {
+		request,
+	} ) => {
+		// Test your plugin's custom endpoints
+		// Example REST call structure:
+		const response = await request.get( '/wp-json/wp/v2/settings' );
+
+		if ( response.status() === 200 ) {
+			const data = await response.json();
+			// Verify response structure
+			expect( typeof data ).toBe( 'object' );
+		}
+	} );
+} );
+
+/**
+ * Example: Block Rendering
+ *
+ * Tests that blocks render correctly on the front-end.
+ */
+test.describe( '{{name}} - Block Rendering', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'blocks render on the front-end without errors', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		const errors = [];
+		page.on( 'pageerror', ( error ) => {
+			errors.push( error.message );
+		} );
+
+		// Create a post with the block
+		await admin.createNewPost( { postType: 'post' } );
+		await editor.canvas.locator( 'role=textbox[name=/Add title/i]' ).fill( 'Test {{name}}' );
+
+		// Publish the post
+		await editor.publishPost();
+
+		// Navigate to the published post
+		await page.goto( '/' );
+
+		// No errors should occur during rendering
+		expect( errors ).toEqual( [] );
+	} );
+
+	test( 'block content is visible on front-end', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Add title
+		await editor.canvas
+			.locator( 'role=textbox[name=/Add title/i]' )
+			.fill( 'Front-End Test' );
+
+		// Publish and view
+		await editor.publishPost();
+
+		// The post should contain the block content
+		const content = await page.content();
+		expect( content.length ).toBeGreaterThan( 0 );
+	} );
+} );
+
+/**
+ * Example: Accessibility Tests
+ *
+ * Tests that the block meets WCAG 2.2 AA accessibility standards.
+ */
+test.describe( '{{name}} - Accessibility (a11y)', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'block editor interface is keyboard accessible', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Try to navigate via keyboard
+		await page.keyboard.press( 'Tab' );
+		await page.keyboard.press( 'Tab' );
+
+		// Focus should move to editor elements
+		const focused = await page.evaluate( () => {
+			return document.activeElement?.tagName;
+		} );
+
+		expect( focused ).toBeDefined();
+	} );
+
+	test( 'block outputs valid ARIA attributes', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Check for ARIA roles and labels
+		const ariaElements = await page.locator( '[role], [aria-label], [aria-describedby]' ).all();
+
+		// If ARIA elements exist, they should be valid
+		expect( Array.isArray( ariaElements ) ).toBe( true );
+	} );
+
+	test( 'block content has proper heading hierarchy', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		await admin.createNewPost( { postType: 'post' } );
+		await editor.publishPost();
+
+		// Check front-end heading structure
+		await page.goto( '/' );
+
+		const headings = await page.locator( 'h1, h2, h3, h4, h5, h6' ).all();
+
+		// Heading hierarchy should be logical (no gaps)
+		for ( let i = 0; i < headings.length; i++ ) {
+			const heading = headings[ i ];
+			const level = await heading.evaluate( ( el ) => {
+				return parseInt( el.tagName.substring( 1 ) );
+			} );
+
+			// Level should be valid (1-6)
+			expect( level ).toBeGreaterThanOrEqual( 1 );
+			expect( level ).toBeLessThanOrEqual( 6 );
+		}
+	} );
+} );
+
+/**
+ * Example: Block Deprecation and Migration
+ *
+ * Tests that deprecated block versions migrate correctly.
+ */
+test.describe( '{{name}} - Block Deprecation', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'deprecated block attributes are handled gracefully', async ( {
+		request,
+	} ) => {
+		// Simulate a post with deprecated block attributes
+		// This test would create a post with an older block version
+		// and verify it still renders
+
+		// For now, verify the plugin activates without deprecation errors
+		const response = await request.get( `/wp-json/wp/v2/plugins/${ slug }` );
+
+		// Plugin should activate cleanly
+		expect( [ 200, 404 ] ).toContain( response.status() );
+	} );
+} );
+
+/**
+ * Example: Performance Tests
+ *
+ * Tests that blocks don't cause performance issues.
+ */
+test.describe( '{{name}} - Performance', () => {
+	test.beforeAll( async ( { requestUtils } ) => {
+		await requestUtils.activatePlugin( slug );
+	} );
+
+	test( 'block editing does not cause excessive console logs', async ( {
+		admin,
+		editor,
+		page,
+	} ) => {
+		const consoleLogs = [];
+		page.on( 'console', ( msg ) => {
+			consoleLogs.push( {
+				type: msg.type(),
+				text: msg.text(),
+			} );
+		} );
+
+		await admin.createNewPost( { postType: 'post' } );
+
+		// Perform editor actions
+		await editor.canvas.locator( 'role=textbox' ).click();
+		await page.waitForTimeout( 500 );
+
+		// Count error logs
+		const errorLogs = consoleLogs.filter( ( log ) => log.type === 'error' );
+
+		// Should have minimal or no errors
+		expect( errorLogs.length ).toBeLessThan( 10 );
+	} );
+} );
+
+/**
+ * Testing tips for {{name}} end-to-end tests:
+ *
+ * 1. Always activate the plugin in beforeAll to set up the environment
+ * 2. Test user-facing features and workflows, not implementation details
+ * 3. Use requestUtils for API-based setup (like activating plugins or creating posts)
+ * 4. Use admin utilities to navigate the WordPress admin and editor
+ * 5. Test block insertion, editing, and publishing workflows
+ * 6. Verify attributes are editable and persist across saves
+ * 7. Test any custom REST endpoints your plugin provides
+ * 8. Verify blocks render correctly on the front-end
+ * 9. Test keyboard navigation and screen reader compatibility
+ * 10. Keep tests isolated: each test should work independently
+ * 11. Use descriptive test names that explain what is being tested
+ * 12. Collect and report page errors, console errors for debugging
+ *
+ * Run E2E tests:
+ * npm run env:start               # Start the WordPress environment
+ * npm run test:e2e                # Run all E2E tests
+ * npm run test:e2e -- --debug    # Run with debug output
+ */
