@@ -1,0 +1,34 @@
+{
+	"title": "{{name}}",
+	"description": "{{description}}",
+	"landingPage": "/",
+	"plugins": [
+		"secure-custom-fields"
+	],
+	"preferredPlugins": [
+		"{{slug}}"
+	],
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginSlug": "secure-custom-fields",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginSlug": "{{slug}}",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runWpCli",
+			"command": "rewrite flush --hard"
+		},
+		{
+			"step": "login"
+		}
+	]
+}

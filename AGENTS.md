@@ -47,11 +47,16 @@
 
 ---
 
-## PR Templates
+## PR and Issue Templates
 
-- Use the default PR template: [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)
-- Additional PR templates are available in: [.github/PULL_REQUEST_TEMPLATES/](.github/PULL_REQUEST_TEMPLATES/)
-  - Use the template most relevant to your change (e.g. feature, fix, documentation, etc.)
+**This repository inherits pull request and issue templates from the LightSpeed organisation.**
+
+Do not add duplicate templates to this repository. All projects in the organisation use the shared templates from `lightspeedwp/.github`:
+
+- **PR Templates:** https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE
+- **Issue Templates:** https://github.com/lightspeedwp/.github/tree/develop/.github/ISSUE_TEMPLATE
+
+When creating a pull request or issue, use the appropriate template from the organisation repository. This ensures consistency across all LightSpeed projects and reduces duplication.
 
 ---
 

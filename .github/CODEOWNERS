@@ -1,0 +1,20 @@
+# GitHub CODEOWNERS for block-plugin-scaffold
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Project maintainers review all changes
+* @lightspeedwp/maintainers
+
+# Scripts and agent tooling
+scripts/ @lightspeedwp/maintainers
+.agents/ @lightspeedwp/maintainers
+
+# Template and generation
+plugin-template/ @lightspeedwp/maintainers
+
+# Documentation
+docs/ @lightspeedwp/maintainers
+*.md @lightspeedwp/maintainers
+
+# Configuration
+.github/ @lightspeedwp/maintainers
+.claude/ @lightspeedwp/maintainers

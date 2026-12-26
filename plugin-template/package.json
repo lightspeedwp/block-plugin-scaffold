@@ -51,8 +51,9 @@
 	},
 	"scripts": {
 		"build": "wp-scripts build",
-		"env:start": "wp-env start",
-		"env:stop": "wp-env stop",
+		"env:start": "studio start",
+		"env:stop": "studio stop",
+		"env:preview": "studio preview create",
 		"format": "wp-scripts format",
 		"i18n": "npm run makepot && npm run makejson",
 		"lighthouse": "lhci autorun",
@@ -61,15 +62,16 @@
 		"lint:js": "wp-scripts lint-js",
 		"lint:json": "node bin/validate-json.js",
 		"lint:pkg": "wp-scripts lint-pkg-json",
-		"makejson": "wp i18n make-json languages --no-purge",
-		"makepot": "wp i18n make-pot . languages/{{slug}}.pot --slug={{slug}} --domain={{textdomain}} --exclude=node_modules,vendor,build,tests",
+		"makejson": "npm run wp -- i18n make-json languages --no-purge",
+		"makepot": "npm run wp -- i18n make-pot . languages/{{slug}}.pot --slug={{slug}} --domain={{textdomain}} --exclude=node_modules,vendor,build,tests",
 		"packages-update": "wp-scripts packages-update",
 		"prepare": "node bin/hooks/install.cjs",
 		"size-limit": "size-limit",
 		"start": "wp-scripts start",
 		"test": "npm run test:unit",
 		"test:e2e": "wp-scripts test-playwright",
-		"test:unit": "wp-scripts test-unit-js"
+		"test:unit": "wp-scripts test-unit-js",
+		"wp": "node scripts/wp-runner.js"
 	},
 	"allowScripts": {
 		"@parcel/watcher": false,

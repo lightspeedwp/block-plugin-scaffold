@@ -62,7 +62,7 @@ function assertWithLog( condition, message, logger, details ) {
 	}
 }
 	/**
-	 * @jest-environment node
+	 * @vitest-environment node
 	 *
 	 * Test utilities for error handling and logging
 	 *

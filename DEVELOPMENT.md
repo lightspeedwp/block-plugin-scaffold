@@ -1,117 +1,208 @@
----
-title: Block Plugin Scaffold Development
-description: Setup and contribution guide for the block plugin generator scaffold
-type: Guide
-last_updated: 2026-12-26
----
+# Development Guide
 
-# Block Plugin Scaffold Development
-
-This is a **generator scaffold**, not a WordPress repository. It provides tooling to create block plugin templates.
+This guide covers local development setup and workflows for the block-plugin-scaffold.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 26.13.0 or later (see `.nvmrc`)
-- [npm](https://www.npmjs.com/) 10 or later
-- [Composer](https://getcomposer.org/) (for plugin template dependencies)
+- **Node.js:** 24.x or later (required for type-stripping in scripts)
+- **npm:** 10.x or later
+- **PHP:** 8.0 or later (for PHPUnit and PHPCS)
+- **Composer:** 2.x or later (for PHP tooling)
 
-## Installation & Setup
+## Local Setup
 
-1. **Install dependencies:**
+### 1. Clone and Install
 
+```bash
+git clone https://github.com/lightspeedwp/block-plugin-scaffold.git
+cd block-plugin-scaffold
+npm install
+composer install
+```
+
+### 2. Configure Git Hooks
+
+The scaffold uses pre-commit hooks for validation:
+
+```bash
+npm run setup:git-hooks
+```
+
+This installs Husky hooks that check:
+- Branch names (via `.claude/hooks/check-branch.mjs`)
+- Changelog entries
+- Linting and formatting
+
+### 3. Create a Local Claude Settings Override
+
+```bash
+cp .claude/settings.local.json.example .claude/settings.local.json
+```
+
+Edit `.claude/settings.local.json` to customize Claude Code settings for your machine.
+
+## Common Tasks
+
+### Generate a Plugin
+
+To create a new plugin from the scaffold:
+
+```bash
+npm run generate:plugin -- --config my-plugin-config.json
+```
+
+Or interactively:
+
+```bash
+npm run generate:plugin
+```
+
+See `plugin-template/` for the template structure.
+
+### Linting and Formatting
+
+```bash
+# Lint JavaScript, CSS, package.json, block.json, and Markdown
+npm run lint
+
+# Format code with Prettier
+npm run format
+
+# PHP linting (requires Composer)
+composer run lint
+composer run lint:fix
+```
+
+### Testing
+
+```bash
+# JavaScript/TypeScript tests (Vitest)
+npm run test:unit
+npm run test:unit -- --coverage
+
+# PHP tests (PHPUnit)
+composer run test
+
+# Static analysis (PHPStan)
+composer run phpstan
+
+# All tests
+npm run test
+```
+
+### Building
+
+```bash
+# Watch mode (development)
+npm run start
+
+# Build once (production)
+npm run build
+```
+
+## Workflow
+
+### Creating a Feature
+
+1. **Create a branch:**
    ```bash
-   npm install
+   git checkout develop
+   git pull
+   git checkout -b feat/my-feature
    ```
 
-   > **Note on scripts:** npm 11+ only runs install scripts with `allowScripts` approval. This scaffold's dependencies use prebuilt binaries, so no approval needed.
+2. **Make changes** to `plugin-template/` or scaffold tooling
 
-2. **Verify the setup:**
-
+3. **Validate your code:**
    ```bash
    npm run lint
-   npm run test:agent-skills
-   npm run test:mcp
+   npm run test
    ```
 
-## Development Scripts
+4. **Add a changelog entry:**
+   Edit `CHANGELOG.md` under `## [Unreleased]`:
+   ```markdown
+   ### Added
+   - Description of the new feature
+   ```
 
-**Agent Tooling** (TypeScript scripts in `scripts/`):
+5. **Commit and push:**
+   ```bash
+   git add .
+   git commit -m "feat: description of change"
+   git push origin feat/my-feature
+   ```
 
-- `npm run sync:agent-skills` - Sync WordPress agent skills from the vendored source
-- `npm run test:agent-skills` - Run Jest tests for agent tooling (80% coverage enforced)
+6. **Open a pull request:**
+   - Base branch: `develop`
+   - Use the PR template from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/PULL_REQUEST_TEMPLATE)
 
-**MCP Generation** (TypeScript in `scripts/mcp/`):
+### Fixing a Bug
 
-- `npm run test:mcp` - Run Vitest tests for MCP generation (80% coverage enforced)
-- `npm run build:mcp` - Build MCP plugin generation tooling
+Same as features, but use `fix/` prefix:
 
-**Plugin Template** (the actual generated plugin template in `plugin-template/`):
-
-- See `plugin-template/DEVELOPMENT.md` for plugin template development
-
-**Validation:**
-
-- `npm run lint` - Lint all source files and configuration
-- `npm run format:check` - Check code formatting
+```bash
+git checkout -b fix/bug-description
+```
 
 ## Project Structure
 
 | Path | Purpose |
 | --- | --- |
-| `plugin-template/` | The source for generated block plugins (see `plugin-template/DEVELOPMENT.md`) |
-| `scripts/` | TypeScript tooling (agent skills sync, generators, etc.) |
-| `scripts/mcp/` | TypeScript MCP plugin generation (runs directly with Node type stripping) |
-| `.agents/skills/` | Symlinks to shared agent skills from `.agents/` |
-| `.github/agents/` | Scaffold's own agents and workflows |
-| `docs/` | Scaffold documentation |
-
-## Git Hooks
-
-`npm install` sets up a pre-commit hook with [Lefthook](https://lefthook.dev/). The hook:
-
-1. Checks branch naming: `{type}/{scope}-{title}` (e.g., `feat/mcp-generation`)
-2. Requires `CHANGELOG.md` entries for code changes
-3. Runs linters on staged files
-4. Validates agent tooling and MCP tests
-
-Skip a check with `LEFTHOOK_EXCLUDE=check1,check2 git commit`, or all with `--no-verify`.
-
-## Testing
-
-**Agent Skills** (Jest, 80% coverage):
-
-```bash
-npm run test:agent-skills
-```
-
-**MCP Generation** (Vitest, 80% coverage):
-
-```bash
-npm run test:mcp
-```
-
-Check coverage:
-
-```bash
-npm run test:agent-skills -- --coverage
-npm run test:mcp -- --coverage
-```
-
-## Generating a Plugin from This Scaffold
-
-The `plugin-template/` folder is the source for generated plugins. To create a new plugin:
-
-1. See `plugin-template/DEVELOPMENT.md` for the template's own development guide
-2. Use your generation tooling to copy `plugin-template/` and substitute mustache variables
-3. The generator should use `scripts/generate-plugin.js` or build your own using the same patterns
+| `plugin-template/` | Template for generated plugins |
+| `scripts/` | Node.js generator tooling (TypeScript) |
+| `scripts/mcp/` | MCP generation tooling (Vitest) |
+| `docs/` | Documentation |
+| `.claude/` | Claude Code configuration |
+| `.github/` | GitHub workflows and configuration |
+| `tests/` | Tests for the scaffold itself |
 
 ## Documentation
 
-- **Plugin Template:** [plugin-template/DEVELOPMENT.md](plugin-template/DEVELOPMENT.md)
-- **MCP Generation:** [docs/MCP-PLUGIN-GENERATION.md](docs/MCP-PLUGIN-GENERATION.md)
-- **Agent Skills:** `.agents/skills/VENDORED.md` (what's included and from where)
-- **Coding Standards:** `.github/instructions/coding-standards.instructions.md`
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution guidelines
+- [AGENTS.md](./AGENTS.md) — Agent rules and coding standards
+- [.claude/README.md](./.claude/README.md) — Claude Code setup
+- [docs/](./docs/) — Detailed guides and architecture
 
----
+## CI/CD
 
-**Block Plugin Scaffold** | [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
+GitHub Actions workflows run automatically on pull requests:
+
+- **Linting:** JavaScript, CSS, PHP, Markdown
+- **Tests:** Vitest, PHPUnit, PHPStan
+- **Build:** Verify plugin generation works
+
+All checks must pass before merging to `develop`.
+
+## Troubleshooting
+
+### Linting fails
+
+Run the formatter:
+```bash
+npm run format
+npm run lint:fix
+```
+
+### Pre-commit hook fails
+
+The hook runs `.claude/hooks/check-branch.mjs` to validate branch names and changelog entries. Fix issues and try again:
+
+```bash
+git add .
+git commit -m "..."
+```
+
+### Tests fail
+
+Check test output for details. Common issues:
+
+- **Node.js version:** Ensure Node 24+ is installed
+- **Dependencies:** Run `npm install` and `composer install`
+- **PHP version:** Ensure PHP 8.0+ is installed
+
+## Getting Help
+
+- **Issues:** Use templates from [lightspeedwp/.github](https://github.com/lightspeedwp/.github/tree/develop/.github/ISSUE_TEMPLATE)
+- **Documentation:** See [docs/](./docs/)
+- **Agent instructions:** See [AGENTS.md](./AGENTS.md) and [.claude/README.md](./.claude/README.md)
