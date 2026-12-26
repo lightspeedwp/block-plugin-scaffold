@@ -7,7 +7,7 @@
 describe('Entry point', () => {
 	beforeEach(() => {
 		jest.resetModules();
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	});
 
 	it('registers every block export', () => {

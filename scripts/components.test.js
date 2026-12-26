@@ -9,7 +9,7 @@ const Slider = require('../plugin-template/src/components/Slider/Slider').defaul
 
 describe('Example Plugin Components', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	});
 
 	const sliderSlides = [

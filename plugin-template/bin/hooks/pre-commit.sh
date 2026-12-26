@@ -1,3 +1,4 @@
+#!/bin/sh
 # Pre-commit gates, in order: branch name, changelog entry, build, then
 # lint-staged (block.json schema check and the linters, on staged files).
 # Skip them all with `git commit --no-verify`.

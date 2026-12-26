@@ -6,7 +6,7 @@
 
 describe('Example Plugin Hooks', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	});
 
 	describe('usePostType', () => {

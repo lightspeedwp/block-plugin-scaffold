@@ -1,0 +1,26 @@
+# Git hooks for the block plugin scaffold tooling (scripts/).
+# Installed by `npm install` (the prepare script).
+# Plugin files live in plugin-template/ and contain {{placeholders}}, so they
+# are checked in a generated plugin (.github/workflows/plugin-generation.yml),
+# not here. Skip with `git commit --no-verify`.
+
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: lint-js
+      glob: 'scripts/**/*.{js,ts}'
+      run: npm run lint:js
+
+    - name: lint-css
+      glob: 'scripts/**/*.{css,scss}'
+      run: npm run lint:css
+
+    - name: lint-pkg
+      glob: 'package.json'
+      run: npm run lint:pkg
+
+    - name: test
+      glob: 'scripts/**/*.js'
+      run: npm run test:scripts --silent -- --bail --findRelatedTests --passWithNoTests {staged_files}

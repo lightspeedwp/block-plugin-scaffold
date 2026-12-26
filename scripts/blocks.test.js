@@ -4,6 +4,8 @@
  * @package
  */
 
+import { vi } from 'vitest';
+
 const { render, screen, fireEvent } = require('@testing-library/react');
 const { useSelect } = require('@wordpress/data');
 const { DRY_RUN_VALUES } = require('../scripts/dry-run/dry-run-config');
@@ -26,7 +28,7 @@ const CardEdit = requireBlock('../plugin-template/src/blocks/{{slug}}-card/edit'
 
 describe('Example Plugin Blocks', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		vi.clearAllMocks();
 	});
 
 	describe('Card Block edit component', () => {
@@ -43,8 +45,8 @@ describe('Example Plugin Blocks', () => {
 			useSelect.mockReset();
 
 			const coreSelect = {
-				getEntityRecord: jest.fn(() => post),
-				getMedia: jest.fn(() => media),
+				getEntityRecord: vi.fn(() => post),
+				getMedia: vi.fn(() => media),
 			};
 
 			useSelect.mockImplementation((selector) =>
@@ -70,7 +72,7 @@ describe('Example Plugin Blocks', () => {
 
 			mockSelectWithPost(post, media);
 
-			const setAttributes = jest.fn();
+			const setAttributes = vi.fn();
 
 			render(
 				<CardEdit
@@ -120,7 +122,7 @@ describe('Example Plugin Blocks', () => {
 			useSelect.mockReset();
 			useSelect.mockImplementation((selector) => selector(() => ({})));
 
-			const setAttributes = jest.fn();
+			const setAttributes = vi.fn();
 
 			render(
 				<CardEdit

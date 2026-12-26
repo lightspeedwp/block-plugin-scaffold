@@ -2,6 +2,8 @@
  * Tests for scripts/sync-agent-skills.ts. A fake Git checkout builds the
  * upstream fixture, so no test touches the network.
  */
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -206,7 +208,7 @@ describe( 'GitCheckout', () => {
 
 describe( 'run', () => {
 	let root: string;
-	const io = () => ( { log: jest.fn(), error: jest.fn() } );
+	const io = () => ( { log: vi.fn(), error: vi.fn() } );
 
 	beforeEach( () => {
 		root = fs.mkdtempSync( path.join( os.tmpdir(), 'scaffold-run-' ) );
